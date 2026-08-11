@@ -1,0 +1,54 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  # Tombol jalankan manual di tab Actions, berguna saat hanya DNS yang berubah
+  # dan tidak ada commit baru untuk memicu deploy.
+  workflow_dispatch:
+
+# Token bawaan dikunci ke hak paling minim yang masih cukup:
+# baca isi repo, tulis ke Pages, dan terbitkan OIDC token untuk deploy-pages.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Satu deploy pada satu waktu. Push beruntun membatalkan antrean yang belum
+# jalan, bukan menumpuk, sehingga yang terbit selalu commit terbaru.
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      # npm ci, bukan npm install. Versinya dikunci persis ke package-lock.json,
+      # jadi hasil build di CI sama dengan yang diuji di lokal.
+      - run: npm ci
+
+      - run: npm run build
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

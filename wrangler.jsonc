@@ -1,0 +1,22 @@
+{
+  // Worker tanpa skrip, hanya static assets. Tidak ada field "main" karena
+  // memang tidak ada kode yang jalan di edge, cuma berkas hasil build Vite.
+  //
+  // Berkas ini yang selama ini hilang. Tanpanya, wrangler deploy tidak tahu
+  // apa yang harus diterbitkan, lalu mencoba menebak dengan membaca
+  // vite.config.js secara statis untuk mencari @cloudflare/vite-plugin.
+  // Tebakan itu yang gagal, dan errornya dilaporkan seolah config Vite rusak.
+  "name": "my-portofolio",
+  "compatibility_date": "2026-08-11",
+
+  "assets": {
+    "directory": "./dist",
+
+    // Halaman ini satu dokumen dengan navigasi berbasis anchor, jadi tidak ada
+    // rute lain yang sah. single-page-application membuat path tak dikenal
+    // tetap menyajikan index.html alih alih halaman error Cloudflare.
+    // Kalau suatu saat kamu mau 404 sungguhan, ganti ke "404-page" lalu
+    // sediakan public/404.html.
+    "not_found_handling": "single-page-application"
+  }
+}
