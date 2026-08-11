@@ -1,0 +1,1136 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zanjabila — AI Systems Engineer</title>
+<meta name="description" content="62 karya, 2019–2026. Dari segmentasi sinyal akustik sampai harness agent air-gapped.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%230E1420'/%3E%3Cpath d='M3 12 L5 12 L6.5 6 L8 18 L9.5 8 L11 16 L12.5 11 L14 12.5 L15.5 12 L18 12' fill='none' stroke='%23FFB454' stroke-width='1.4' stroke-linecap='round'/%3E%3Ccircle cx='20' cy='12' r='2' fill='none' stroke='%236FD3C7' stroke-width='1.4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0E1420;
+  --panel:#141C2A;
+  --line:#243049;
+  --line-soft:#1B2436;
+  --text:#D9E0EC;
+  --muted:#7B8AA6;
+  --signal:#FFB454;
+  --cool:#6FD3C7;
+
+  --display:"Space Grotesk",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --body:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+
+  --pad:clamp(20px,5vw,64px);
+  --maxw:1180px;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scrollbar-color:var(--line) var(--ink)}
+[id]{scroll-margin-top:78px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+::selection{background:var(--signal); color:var(--ink)}
+.skip{position:absolute; left:-9999px; top:0; z-index:60; background:var(--signal); color:var(--ink); font-family:var(--mono); font-size:12px; letter-spacing:.08em; padding:10px 16px; text-decoration:none}
+.skip:focus{left:16px; top:10px}
+body{
+  margin:0; background:var(--ink); color:var(--text);
+  font-family:var(--body); font-size:16px; line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+  background:
+    radial-gradient(900px 500px at 78% -8%, rgba(255,180,84,.07), transparent 60%),
+    radial-gradient(700px 500px at 4% 32%, rgba(111,211,199,.05), transparent 60%);
+}
+.wrap{position:relative; z-index:1; max-width:var(--maxw); margin:0 auto; padding:0 var(--pad)}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display); font-weight:500; line-height:1.1; margin:0; letter-spacing:-.02em; text-wrap:balance}
+p{text-wrap:pretty}
+
+.eyebrow{
+  font-family:var(--mono); font-size:11px; letter-spacing:.18em; text-transform:uppercase;
+  color:var(--muted); margin:0 0 18px; display:flex; align-items:center; gap:10px;
+}
+.eyebrow::before{content:""; width:22px; height:1px; background:var(--signal); flex:none}
+.lede{font-size:clamp(16px,1.6vw,19px); color:#A9B6CB; max-width:62ch}
+
+/* ---------- nav ---------- */
+.nav{position:sticky; top:0; z-index:30; background:rgba(14,20,32,.86); backdrop-filter:blur(10px); border-bottom:1px solid var(--line)}
+.nav-in{max-width:var(--maxw); margin:0 auto; padding:12px var(--pad); display:flex; align-items:center; justify-content:space-between; gap:20px}
+.brand{display:flex; align-items:center; gap:10px; font-family:var(--mono); font-size:12px; letter-spacing:.14em; text-transform:uppercase}
+.brand svg{width:30px; height:20px; flex:none; display:block}
+.brand span{color:var(--muted)}
+.brand b{color:var(--text); font-weight:500}
+.nav-links{display:flex; gap:22px; font-family:var(--mono); font-size:12px; letter-spacing:.06em}
+.nav-links a{color:var(--muted); text-decoration:none; transition:color .18s; padding-bottom:3px; border-bottom:1px solid transparent}
+.nav-links a:hover,.nav-links a:focus-visible{color:var(--signal)}
+.nav-links a.on{color:var(--text); border-bottom-color:var(--signal)}
+@media(max-width:820px){.nav-links{display:none}}
+
+/* ---------- sections ---------- */
+.sec{padding:clamp(64px,9vw,120px) 0; border-top:1px solid var(--line)}
+.sec-head{margin-bottom:clamp(36px,5vw,56px); max-width:74ch}
+.sec-head h2{font-size:clamp(28px,4vw,44px); margin-bottom:14px}
+
+/* ---------- hero ---------- */
+.hero{padding:clamp(52px,9vw,100px) 0 clamp(44px,6vw,72px)}
+.hero h1{font-size:clamp(40px,7.2vw,84px); font-weight:700; letter-spacing:-.035em; margin-bottom:24px}
+.hero h1 em{font-style:normal; color:var(--signal)}
+.hero .lede{font-size:clamp(17px,1.8vw,21px); color:#B4C0D3}
+.hero-meta{
+  margin-top:34px; padding-top:18px; border-top:1px solid var(--line);
+  display:flex; flex-wrap:wrap; gap:8px 26px;
+  font-family:var(--mono); font-size:12px; color:var(--muted); letter-spacing:.04em;
+}
+.now{
+  margin:18px 0 0; font-family:var(--mono); font-size:12px; letter-spacing:.04em;
+  color:var(--muted); display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+}
+.now b{color:var(--cool); font-weight:400}
+.now i{display:inline-block; width:7px; height:13px; background:var(--signal); flex:none}
+@media (prefers-reduced-motion: no-preference){
+  .now i{animation:blink 1.15s steps(1,end) infinite}
+  @keyframes blink{0%,55%{opacity:1}56%,100%{opacity:0}}
+}
+
+/* ---------- signature ---------- */
+.signature{margin:clamp(36px,5vw,56px) 0 0; border:1px solid var(--line); background:var(--panel); overflow:hidden}
+.signature svg{display:block; width:100%; height:auto}
+.signature-cap{
+  display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap;
+  padding:12px 16px; border-top:1px solid var(--line);
+  font-family:var(--mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted);
+}
+.trace{fill:none; stroke:var(--signal); stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round}
+.trace-dim{fill:none; stroke:var(--line); stroke-width:1}
+.edge{fill:none; stroke:var(--cool); stroke-width:1.3}
+.node{fill:var(--ink); stroke:var(--cool); stroke-width:1.3}
+.node-hot{fill:var(--ink); stroke:var(--signal); stroke-width:1.6}
+.axis{stroke:var(--line); stroke-width:1; stroke-dasharray:2 5}
+
+@media (prefers-reduced-motion: no-preference){
+  .draw{stroke-dasharray:1400; stroke-dashoffset:1400; animation:draw 2.1s cubic-bezier(.2,.7,.2,1) forwards}
+  .fade{opacity:0; animation:fade .7s ease forwards}
+  .d1{animation-delay:1.15s}.d2{animation-delay:1.35s}.d3{animation-delay:1.55s}
+  .d4{animation-delay:1.75s}.d5{animation-delay:1.95s}.d6{animation-delay:2.15s}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  @keyframes fade{to{opacity:1}}
+}
+
+/* ---------- pillars ---------- */
+.pillars{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:1px; background:var(--line); border:1px solid var(--line)}
+.pillar{background:var(--ink); padding:24px 22px}
+.pillar h3{font-size:15px; letter-spacing:0; margin-bottom:14px; color:var(--signal)}
+.pillar ul{margin:0; padding:0; list-style:none; font-family:var(--mono); font-size:12.5px; line-height:2; color:var(--muted)}
+
+/* ---------- evolution ---------- */
+.phases{display:grid; gap:0}
+.phase{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,280px); gap:clamp(24px,4vw,56px); align-items:start; padding:clamp(30px,4vw,44px) 0; border-top:1px solid var(--line)}
+.phase:first-child{border-top:0}
+.phase-tag{font-family:var(--mono); font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--signal); margin-bottom:12px}
+.phase-tag span{color:var(--muted)}
+.phase h3{font-size:clamp(20px,2.4vw,27px); margin-bottom:14px}
+.phase p{margin:0 0 18px; color:#A9B6CB; max-width:60ch}
+.phase p:last-of-type{margin-bottom:0}
+.limit{border-left:2px solid var(--signal); padding:2px 0 2px 16px; margin-top:22px}
+.limit b{display:block; font-family:var(--mono); font-size:10.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--signal); font-weight:500; margin-bottom:4px}
+.limit span{color:var(--text); font-size:15px}
+.limit.open{border-left-color:var(--cool)}
+.limit.open b{color:var(--cool)}
+.topo{border:1px solid var(--line); background:var(--panel); padding:14px; margin:0}
+.topo svg{display:block; width:100%; height:auto}
+.topo figcaption{font-family:var(--mono); font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin-top:10px; text-align:center}
+@media(max-width:860px){.phase{grid-template-columns:1fr}.topo{order:-1}}
+
+/* ---------- histogram ---------- */
+.hist{
+  display:grid; grid-template-columns:repeat(6,1fr); gap:1px;
+  background:var(--line); border:1px solid var(--line); margin-bottom:26px;
+}
+.bar{
+  background:var(--ink); border:0; padding:14px 10px 12px; cursor:pointer;
+  display:flex; flex-direction:column; justify-content:flex-end; gap:10px;
+  min-height:190px; text-align:left; font:inherit; color:inherit;
+  transition:background .2s;
+}
+.bar:hover,.bar:focus-visible{background:var(--panel)}
+.bar[aria-pressed="true"]{background:var(--panel)}
+.bar[aria-pressed="true"] .bar-n{color:var(--signal)}
+.bar-fill{display:flex; flex-direction:column-reverse; gap:2px; min-height:0}
+.bar-fill i{display:block; height:3px; background:var(--signal); opacity:.42; transition:opacity .2s}
+.bar:hover .bar-fill i,.bar[aria-pressed="true"] .bar-fill i{opacity:1}
+.bar-n{font-family:var(--mono); font-size:19px; color:var(--text); line-height:1; transition:color .2s}
+.bar-l{font-family:var(--mono); font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); line-height:1.5}
+@media(max-width:760px){
+  .hist{grid-template-columns:repeat(3,1fr)}
+  .bar{min-height:150px}
+}
+
+/* ---------- filters ---------- */
+.filters{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:8px}
+.chip{
+  font-family:var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase;
+  background:transparent; border:1px solid var(--line); color:var(--muted);
+  padding:7px 13px; cursor:pointer; transition:border-color .18s,color .18s;
+}
+.chip:hover,.chip:focus-visible{color:var(--text); border-color:var(--muted)}
+.chip[aria-pressed="true"]{border-color:var(--signal); color:var(--signal)}
+.count{font-family:var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin:0 0 22px}
+.count b{color:var(--signal); font-weight:500}
+
+/* ---------- catalog ---------- */
+.cat{border-top:1px solid var(--line)}
+.grp{
+  position:sticky; top:44px; z-index:5;
+  background:rgba(14,20,32,.94); backdrop-filter:blur(8px);
+  font-family:var(--mono); font-size:11px; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--cool); padding:22px 0 10px; border-bottom:1px solid var(--line);
+}
+.grp span{color:var(--muted)}
+.item{
+  display:grid; grid-template-columns:44px minmax(0,1.05fr) minmax(0,1.35fr) 118px;
+  gap:12px 22px; align-items:baseline;
+  padding:15px 4px 15px 12px; border-bottom:1px solid var(--line-soft);
+  border-left:2px solid transparent;
+  transition:background .16s, border-color .16s;
+}
+.item:hover{background:var(--panel); border-left-color:var(--muted)}
+.item[data-type="produk"]:hover{border-left-color:var(--signal)}
+.item[data-type="personal"]:hover{border-left-color:var(--cool)}
+.no{font-family:var(--mono); font-size:11px; color:var(--muted)}
+.ttl{font-family:var(--display); font-size:16.5px; font-weight:500; line-height:1.35}
+.dsc{font-size:14px; color:var(--muted); line-height:1.6}
+.tag{font-family:var(--mono); font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); justify-self:start; border:1px solid var(--line); padding:3px 8px; white-space:nowrap}
+.item[data-type="produk"] .tag{color:var(--signal); border-color:rgba(255,180,84,.35)}
+.item[data-type="personal"] .tag{color:var(--cool); border-color:rgba(111,211,199,.35)}
+.ms{color:var(--cool); font-family:var(--mono); font-size:11px; letter-spacing:.06em}
+.hide{display:none}
+.empty{padding:40px 4px; color:var(--muted); font-family:var(--mono); font-size:13px}
+@media(max-width:900px){
+  .item{grid-template-columns:36px 1fr; gap:6px 14px; padding:18px 4px 18px 12px}
+  .dsc,.tag{grid-column:2}
+  .tag{margin-top:6px}
+}
+
+/* ---------- principles ---------- */
+.principles{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1px; background:var(--line); border:1px solid var(--line)}
+.principle{background:var(--ink); padding:26px 24px}
+.principle h3{font-size:17px; margin-bottom:10px}
+.principle p{margin:0; font-size:14.5px; color:var(--muted)}
+.pull{margin:clamp(40px,6vw,64px) 0 0; padding:0 0 0 20px; border-left:2px solid var(--signal); font-family:var(--display); font-size:clamp(20px,3vw,30px); line-height:1.3; letter-spacing:-.02em}
+
+/* ---------- ai patterns ---------- */
+.pat-grid{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,340px); gap:clamp(28px,4vw,52px); align-items:start}
+@media(max-width:900px){.pat-grid{grid-template-columns:1fr}}
+.pat{border:1px solid var(--line); border-bottom:0}
+.pat-row{display:grid; grid-template-columns:88px 1fr; gap:18px; padding:15px 18px; border-bottom:1px solid var(--line); align-items:baseline}
+.pat-key{font-family:var(--mono); font-size:12px; color:var(--signal); letter-spacing:.08em}
+.pat-row p{margin:0; font-size:14.5px; color:var(--muted)}
+.pat-row p b{color:var(--text); font-weight:500; font-family:var(--display)}
+.tree{border:1px solid var(--line); background:var(--panel); padding:18px; margin:0}
+.tree svg{display:block; width:100%; height:auto}
+.tree p{margin:14px 0 0; font-size:13px; color:var(--muted)}
+
+/* ---------- footer ---------- */
+.foot{border-top:1px solid var(--line); padding:clamp(56px,8vw,90px) 0 40px}
+.foot h2{font-size:clamp(26px,4vw,40px); margin-bottom:18px}
+.foot-links{display:flex; flex-wrap:wrap; gap:12px; margin-top:30px}
+.foot-links a{font-family:var(--mono); font-size:12px; letter-spacing:.08em; text-decoration:none; border:1px solid var(--line); padding:10px 16px; color:var(--text); transition:border-color .18s,color .18s}
+.foot-links a:hover,.foot-links a:focus-visible{border-color:var(--signal); color:var(--signal)}
+.colophon{margin-top:44px; padding-top:18px; border-top:1px solid var(--line); font-family:var(--mono); font-size:11px; color:var(--muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px}
+
+@media (prefers-reduced-motion: no-preference){
+  .rv{opacity:0; transform:translateY(14px); transition:opacity .6s ease, transform .6s cubic-bezier(.2,.7,.2,1)}
+  .rv.in{opacity:1; transform:none}
+}
+:focus-visible{outline:2px solid var(--signal); outline-offset:3px}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Lompat ke konten</a>
+
+<nav class="nav">
+  <div class="nav-in">
+    <div class="brand">
+      <svg viewBox="0 0 34 22" aria-hidden="true">
+        <path d="M2 11 L5 11 L7 3 L9 19 L11 6 L13 16 L15 9 L17 13 L19 11 L23 11" fill="none" stroke="#FFB454" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="28" cy="11" r="3.2" fill="none" stroke="#6FD3C7" stroke-width="1.5"/>
+      </svg>
+      <span><b>Zanjabila</b> · AI Systems Engineer</span>
+    </div>
+    <div class="nav-links">
+      <a href="#evolusi">Evolusi</a>
+      <a href="#karya">62 Karya</a>
+      <a href="#cara-kerja">Cara kerja</a>
+      <a href="#ai">Dengan AI</a>
+      <a href="#kontak">Kontak</a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap" id="main">
+
+  <!-- ============ HERO ============ -->
+  <header class="hero">
+    <p class="eyebrow">Lead AI Engineer · Ajari Technologies</p>
+    <h1>Dari sinyal,<br>jadi <em>sistem</em>.</h1>
+    <p class="lede">Tujuh tahun memindahkan persoalan yang sama ke lapisan yang lebih atas: sinyal akustik, model, service, agent, harness. Tiap kali pindah karena menemukan batas cara sebelumnya — bukan karena trennya berganti.</p>
+    <div class="hero-meta">
+      <span>62 karya · 2019 — 2026</span>
+      <span>Teknik Fisika → AI Systems</span>
+      <span>Bahasakita → Ajari Technologies</span>
+      <span>On-premise · Air-gapped · Agentic</span>
+    </div>
+    <p class="now">Sedang dikerjakan: <b>harness agent · on-the-fly indexing · artefact interaktif</b><i aria-hidden="true"></i></p>
+
+    <figure class="signature">
+      <svg viewBox="0 0 900 220" role="img" aria-label="Diagram: gelombang sinyal akustik di kiri berangsur menjadi graf agent dengan loop umpan balik di kanan">
+        <line class="axis" x1="0" y1="110" x2="900" y2="110"/>
+        <path class="trace draw" d="M12,110 L28,110 L36,58 L44,158 L52,74 L60,146 L68,88 L76,132 L84,96 L92,128 L100,84 L108,140 L116,70 L124,150 L132,92 L140,124 L148,100 L156,120 L164,96 L172,126 L180,104 L188,118 L196,102 L204,116 L212,106 L220,114 L228,107 L236,113 L244,109 L252,111 L268,110 L330,110"/>
+        <g class="fade d1">
+          <path class="trace-dim" d="M34,42 L34,34 L128,34 L128,42"/>
+          <path class="trace-dim" d="M136,42 L136,34 L246,34 L246,42"/>
+          <text x="34" y="26" fill="#7B8AA6" font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="1.6">SEGMENT</text>
+        </g>
+        <g class="fade d2">
+          <path class="trace-dim" d="M340,110 L392,110"/>
+          <path class="trace-dim" d="M386,105 L392,110 L386,115"/>
+        </g>
+        <g class="fade d3">
+          <circle class="node-hot" cx="418" cy="110" r="9"/>
+          <path class="edge" d="M427,110 C452,110 452,58 478,58"/>
+          <path class="edge" d="M427,110 L478,110"/>
+          <path class="edge" d="M427,110 C452,110 452,162 478,162"/>
+        </g>
+        <g class="fade d4">
+          <rect class="node" x="478" y="46" width="120" height="24" rx="2"/>
+          <rect class="node" x="478" y="98" width="120" height="24" rx="2"/>
+          <rect class="node" x="478" y="150" width="120" height="24" rx="2"/>
+          <text x="490" y="62" fill="#6FD3C7" font-family="IBM Plex Mono, monospace" font-size="10">guardrail</text>
+          <text x="490" y="114" fill="#6FD3C7" font-family="IBM Plex Mono, monospace" font-size="10">intent</text>
+          <text x="490" y="166" fill="#6FD3C7" font-family="IBM Plex Mono, monospace" font-size="10">metadata</text>
+        </g>
+        <g class="fade d5">
+          <path class="edge" d="M598,58 C624,58 624,110 650,110"/>
+          <path class="edge" d="M598,110 L650,110"/>
+          <path class="edge" d="M598,162 C624,162 624,110 650,110"/>
+          <circle class="node-hot" cx="659" cy="110" r="9"/>
+          <path class="edge" d="M668,110 L760,110"/>
+          <circle class="node-hot" cx="769" cy="110" r="9"/>
+        </g>
+        <g class="fade d6">
+          <path class="trace" d="M769,101 C769,20 418,20 418,101" stroke-dasharray="4 4"/>
+          <path class="trace" d="M413,95 L418,101 L423,95"/>
+          <text x="556" y="14" fill="#FFB454" font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="1.6">LOOP + HUMAN</text>
+          <text x="792" y="114" fill="#7B8AA6" font-family="IBM Plex Mono, monospace" font-size="10">artefact</text>
+        </g>
+      </svg>
+      <figcaption class="signature-cap">
+        <span>Sinyal · 2019</span>
+        <span>Graph paralel · 2025</span>
+        <span>Harness + loop · 2026</span>
+      </figcaption>
+    </figure>
+  </header>
+
+  <!-- ============ POSITIONING ============ -->
+  <section class="sec rv">
+    <div class="sec-head">
+      <p class="eyebrow">Posisi</p>
+      <h2>Saya tidak berhenti saat model mengembalikan teks.</h2>
+      <p class="lede">Sebagian besar masalah sistem bersembunyi di batas antar-bagian: antara model dan service, antara worker dan antrean, antara jawaban AI dan apa yang sebenarnya dibutuhkan orang di depan layar. Di situ saya bekerja.</p>
+    </div>
+    <div class="pillars">
+      <div class="pillar">
+        <h3>AI Systems</h3>
+        <ul>
+          <li>AI service · backend</li>
+          <li>Upload &amp; indexing service</li>
+          <li>Redis Streams · MongoDB</li>
+          <li>Kubernetes · on-premise</li>
+          <li>Air-gapped deployment</li>
+        </ul>
+      </div>
+      <div class="pillar">
+        <h3>Agentic</h3>
+        <ul>
+          <li>ReAct · function tool calling</li>
+          <li>Workflow graph agent</li>
+          <li>Harness agent · loop</li>
+          <li>Human-in-the-loop</li>
+          <li>MCP · skill · persona · artefact</li>
+        </ul>
+      </div>
+      <div class="pillar">
+        <h3>Performance</h3>
+        <ul>
+          <li>CPU / GPU / IO-bound split</li>
+          <li>CPU throttling · time slice</li>
+          <li>GPU sizing · MIG</li>
+          <li>OCR 400&nbsp;ms/halaman</li>
+          <li>Stress test · benchmark</li>
+        </ul>
+      </div>
+      <div class="pillar">
+        <h3>Produk</h3>
+        <ul>
+          <li>User journey · flow</li>
+          <li>React · Socket.IO</li>
+          <li>Design system · Figma Make</li>
+          <li>Demo &amp; PoC delivery</li>
+          <li>Cross-border delivery</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EVOLUTION ============ -->
+  <section class="sec" id="evolusi">
+    <div class="sec-head rv">
+      <p class="eyebrow">Evolusi teknikal</p>
+      <h2>Lima fase, lima batas.</h2>
+      <p class="lede">Tiap fase punya umur. Yang menentukan kapan pindah bukan rilis library baru, tapi titik di mana pendekatan yang sedang dipakai berhenti cukup.</p>
+    </div>
+
+    <div class="phases">
+      <article class="phase rv">
+        <div>
+          <p class="phase-tag">Fase 01 <span>· 2019 — 2022</span></p>
+          <h3>Signal processing &amp; fondasi fisika</h3>
+          <p>Berangkat dari Teknik Fisika, bukan informatika — jadi tidak pernah punya kemewahan memperlakukan AI sebagai kotak hitam. Yang dipelajari duluan justru apa yang terjadi pada data sebelum data itu masuk ke neural network.</p>
+          <p>Segmentasi suara batuk pada tugas akhir dikerjakan dengan signal processing murni <em>sebelum</em> model dilibatkan. Kebiasaan itu tidak pernah hilang.</p>
+          <div class="limit"><b>Batas yang ditemukan</b><span>Model yang akurat di notebook tidak berarti apa-apa kalau tidak bisa jalan sebagai sistem.</span></div>
+        </div>
+        <figure class="topo">
+          <svg viewBox="0 0 260 96" role="img" aria-label="Gelombang audio dengan penanda segmentasi">
+            <line class="axis" x1="8" y1="48" x2="252" y2="48"/>
+            <path class="trace" d="M10,48 L18,22 L24,74 L30,32 L36,66 L42,38 L48,60 L54,30 L60,70 L66,42 L72,56 L78,34 L84,64 L90,44 L96,52 L104,48 L120,48 L128,26 L134,70 L140,36 L146,62 L152,40 L158,58 L164,44 L172,52 L182,48 L252,48"/>
+            <path class="trace-dim" d="M14,14 L14,8 L100,8 L100,14"/>
+            <path class="trace-dim" d="M124,14 L124,8 L170,8 L170,14"/>
+          </svg>
+          <figcaption>Sinyal → segmen → fitur</figcaption>
+        </figure>
+      </article>
+
+      <article class="phase rv">
+        <div>
+          <p class="phase-tag">Fase 02 <span>· 2023</span></p>
+          <h3>Software engineering &amp; sistem on-premise</h3>
+          <p>Menjembatani sendiri ke dunia software: threading, async, dan semaphore sebagai konsep — kapan pakai yang mana, dan kenapa. Membangun API dan service yang harus hidup terus, bukan script sekali jalan. Redis sebagai antrean, MongoDB sebagai status store.</p>
+          <p>Yang paling berkesan justru menangani sistem on-premise: mengukur kinerja riil, mencari batas resource, stress test, monitoring. Di sini latar belakang fisika terpakai — software berjalan di atas hardware dengan batas yang nyata.</p>
+          <div class="limit"><b>Batas yang ditemukan</b><span>Sistemnya sudah stabil, tapi AI-nya masih pasif. Bisa mentranskripsi, belum bisa bertindak.</span></div>
+        </div>
+        <figure class="topo">
+          <svg viewBox="0 0 260 96" role="img" aria-label="Antrean pesan dengan tiga worker paralel dan pembatas semaphore">
+            <rect class="node-hot" x="10" y="36" width="46" height="24" rx="2"/>
+            <text x="18" y="52" fill="#FFB454" font-family="IBM Plex Mono, monospace" font-size="9">queue</text>
+            <path class="edge" d="M56,48 C74,48 74,20 92,20"/><path class="edge" d="M56,48 L92,48"/><path class="edge" d="M56,48 C74,48 74,76 92,76"/>
+            <rect class="node" x="92" y="10" width="58" height="20" rx="2"/>
+            <rect class="node" x="92" y="38" width="58" height="20" rx="2"/>
+            <rect class="node" x="92" y="66" width="58" height="20" rx="2"/>
+            <text x="100" y="24" fill="#6FD3C7" font-family="IBM Plex Mono, monospace" font-size="9">worker</text>
+            <text x="100" y="52" fill="#6FD3C7" font-family="IBM Plex Mono, monospace" font-size="9">worker</text>
+            <text x="100" y="80" fill="#6FD3C7" font-family="IBM Plex Mono, monospace" font-size="9">worker</text>
+            <path class="trace" d="M168,6 L168,90" stroke-dasharray="3 4"/>
+            <text x="176" y="51" fill="#FFB454" font-family="IBM Plex Mono, monospace" font-size="9">semaphore</text>
+          </svg>
+          <figcaption>Antrean, worker, batas concurrent</figcaption>
+        </figure>
+      </article>
+
+      <article class="phase rv">
+        <div>
+          <p class="phase-tag">Fase 03 <span>· 2024</span></p>
+          <h3>ReAct agent &amp; streaming event-driven</h3>
+          <p>Dari model yang menjawab, ke agent yang bertindak. ReAct dipadu function tool calling dan router multi-agent: Maps, Call Reservation lewat Twilio, Open Knowledge, perpajakan, translation, MoM — semuanya di dalam satu NISA.</p>
+          <p>Komunikasi dioptimalkan lewat Socket.IO dengan session handling dan streaming dua arah. Untuk speech-to-speech, latensi persepsi <em>adalah</em> produknya: begitu delay-nya terasa, seluruh ilusi percakapan runtuh.</p>
+          <div class="limit"><b>Batas yang ditemukan</b><span>Alurnya sulit ditebak dan sulit di-trace. Saat satu use case gagal, tidak jelas di titik mana reasoning-nya melenceng — dan tidak ada cara menjalankan langkah secara paralel.</span></div>
+        </div>
+        <figure class="topo">
+          <svg viewBox="0 0 260 96" role="img" aria-label="Node reasoning dengan loop ke dirinya sendiri dan tiga tool di bawahnya">
+            <circle class="node-hot" cx="130" cy="30" r="13"/>
+            <text x="112" y="16" fill="#FFB454" font-family="IBM Plex Mono, monospace" font-size="9">reason</text>
+            <path class="trace" d="M143,26 C170,10 170,52 143,36" stroke-dasharray="3 3"/>
+            <path class="edge" d="M130,43 L130,56"/><path class="edge" d="M130,56 L58,56 L58,70"/>
+            <path class="edge" d="M130,56 L202,56 L202,70"/><path class="edge" d="M130,56 L130,70"/>
+            <rect class="node" x="30" y="70" width="56" height="18" rx="2"/>
+            <rect class="node" x="102" y="70" width="56" height="18" rx="2"/>
+            <rect class="node" x="174" y="70" width="56" height="18" rx="2"/>
+            <text x="44" y="83" fill="#6FD3C7" font-family="IBM Plex Mono, monospace" font-size="9">tool</text>
+            <text x="116" y="83" fill="#6FD3C7" font-family="IBM Plex Mono, monospace" font-size="9">tool</text>
+            <text x="188" y="83" fill="#6FD3C7" font-family="IBM Plex Mono, monospace" font-size="9">tool</text>
+          </svg>
+          <figcaption>Loop bebas, jalur tak terlacak</figcaption>
+        </figure>
+      </article>
+
+      <article class="phase rv">
+        <div>
+          <p class="phase-tag">Fase 04 <span>· 2025</span></p>
+          <h3>Workflow graph agent &amp; eksekusi paralel</h3>
+          <p>Pergeseran ini justru terjadi <em>setelah</em> paham betul cara kerja function tool calling: semakin jelas mekanismenya, semakin jelas bahwa alur agent sebaiknya dirancang eksplisit, bukan diserahkan ke model.</p>
+          <p>Keuntungan terbesarnya paralel. Guardrail, intent classification, dan extract metadata bisa jalan bersamaan dalam satu pass, bukan berurutan — processing time turun tajam. Bonusnya: alur sistem terkontrol dan tiap node bisa di-trace.</p>
+          <div class="limit"><b>Batas yang ditemukan</b><span>Deterministic flow. Tiap use case harus punya jalurnya sendiri sampai end node — setiap kebutuhan baru berarti jalur baru.</span></div>
+        </div>
+        <figure class="topo">
+          <svg viewBox="0 0 260 96" role="img" aria-label="Graf berarah: satu input bercabang ke tiga node paralel lalu menyatu">
+            <circle class="node-hot" cx="22" cy="48" r="9"/>
+            <path class="edge" d="M31,48 C50,48 50,18 68,18"/><path class="edge" d="M31,48 L68,48"/><path class="edge" d="M31,48 C50,48 50,78 68,78"/>
+            <rect class="node" x="68" y="8" width="70" height="20" rx="2"/>
+            <rect class="node" x="68" y="38" width="70" height="20" rx="2"/>
+            <rect class="node" x="68" y="68" width="70" height="20" rx="2"/>
+            <path class="edge" d="M138,18 C160,18 160,48 178,48"/><path class="edge" d="M138,48 L178,48"/><path class="edge" d="M138,78 C160,78 160,48 178,48"/>
+            <circle class="node-hot" cx="187" cy="48" r="9"/>
+            <path class="edge" d="M196,48 L226,48"/>
+            <circle class="node" cx="235" cy="48" r="7"/>
+          </svg>
+          <figcaption>Paralel, terkontrol, dapat di-trace</figcaption>
+        </figure>
+      </article>
+
+      <article class="phase rv">
+        <div>
+          <p class="phase-tag">Fase 05 <span>· 2026 — sekarang</span></p>
+          <h3>Harness agent, K8s &amp; on-the-fly indexing</h3>
+          <p>Struktur graph dipertahankan untuk kontrol, tapi loop memberi ruang agent menentukan langkah berikutnya sendiri — tanpa jalur pre-defined untuk tiap use case. Human-in-the-loop jadi bagian desain, bukan tambalan: agent boleh meminta konteks atau feedback saat ambigu.</p>
+          <p>Di lapisan bawah, diskusi panjang dengan DevOps soal perilaku K8s: CPU throttling, time slice, time freeze. Temuan yang mengubah cara memecah service — satu worker per service yang dipecah jadi microservice lebih baik daripada menumpuk worker dalam satu node. Dari situ jelas titik mana yang perlu di-scaling.</p>
+          <div class="limit open"><b>Sedang berjalan</b><span>Artefact yang bisa dimainkan user, indexing on-the-fly dari TOC sampai konten, dan mencari batas berikutnya.</span></div>
+        </div>
+        <figure class="topo">
+          <svg viewBox="0 0 260 96" role="img" aria-label="Graf dengan loop umpan balik dan satu node manusia">
+            <circle class="node-hot" cx="26" cy="56" r="9"/>
+            <path class="edge" d="M35,56 L74,56"/>
+            <rect class="node" x="74" y="46" width="52" height="20" rx="2"/>
+            <path class="edge" d="M126,56 L162,56"/>
+            <rect class="node" x="162" y="46" width="52" height="20" rx="2"/>
+            <path class="edge" d="M214,56 L236,56"/>
+            <circle class="node-hot" cx="245" cy="56" r="8"/>
+            <path class="trace" d="M245,48 C245,14 26,14 26,47" stroke-dasharray="3 4"/>
+            <path class="trace" d="M21,41 L26,47 L31,41"/>
+            <path class="trace" d="M130,14 L130,32"/>
+            <circle class="node-hot" cx="130" cy="38" r="6"/>
+            <text x="140" y="30" fill="#FFB454" font-family="IBM Plex Mono, monospace" font-size="9">human</text>
+          </svg>
+          <figcaption>Graph + loop + human in the loop</figcaption>
+        </figure>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ CATALOG ============ -->
+  <section class="sec" id="karya">
+    <div class="sec-head rv">
+      <p class="eyebrow">Katalog lengkap</p>
+      <h2>62 karya, tanpa kurasi.</h2>
+      <p class="lede">Riset, service produksi, PoC, produk, dan project pribadi — semuanya. Kolomnya menunjukkan berapa banyak yang selesai per era; lonjakan di 2024 adalah tahun pertama di Ajari.</p>
+    </div>
+
+    <div class="rv">
+      <div class="hist" id="hist" role="group" aria-label="Jumlah karya per era, klik untuk memfilter"></div>
+
+      <div class="filters" role="group" aria-label="Filter jenis karya">
+        <button class="chip" data-f="all" aria-pressed="true">Semua</button>
+        <button class="chip" data-f="riset" aria-pressed="false">Riset</button>
+        <button class="chip" data-f="service" aria-pressed="false">Service</button>
+        <button class="chip" data-f="poc" aria-pressed="false">PoC &amp; Demo</button>
+        <button class="chip" data-f="produk" aria-pressed="false">Produk</button>
+        <button class="chip" data-f="personal" aria-pressed="false">Pribadi</button>
+        <button class="chip" data-f="lead" aria-pressed="false">Mentoring &amp; Lead</button>
+      </div>
+      <p class="count" id="count" role="status" aria-live="polite">Menampilkan <b>62</b> dari 62</p>
+
+      <div class="cat" id="cat">
+
+        <div class="grp" data-era="kampus">2019 — 2022 <span>· Teknik Fisika, riset &amp; mentoring</span></div>
+        <div class="item" data-era="kampus" data-type="riset">
+          <div class="no"></div>
+          <div class="ttl">Deteksi COVID-19 dari suara batuk</div>
+          <div class="dsc">PANNs pre-trained di atas segmentasi batuk berbasis signal processing murni; tiga dataset crowdsourced digabung untuk generalisasi. <span class="ms">Terbit di jurnal Q2.</span></div>
+          <div class="tag">Riset</div>
+        </div>
+        <div class="item" data-era="kampus" data-type="riset">
+          <div class="no"></div>
+          <div class="ttl">Auskultasi paru via suara stetoskop</div>
+          <div class="dsc">1D-CNN yang bekerja langsung pada sinyal auskultasi. <span class="ms">PIMNAS: emas presentasi, perunggu poster.</span></div>
+          <div class="tag">Riset</div>
+        </div>
+        <div class="item" data-era="kampus" data-type="lead">
+          <div class="no"></div>
+          <div class="ttl">Audio masking separation (RNN)</div>
+          <div class="dsc">Membimbing tugas besar adik tingkat: pemisahan dan masking sinyal audio dengan recurrent network.</div>
+          <div class="tag">Mentoring</div>
+        </div>
+        <div class="item" data-era="kampus" data-type="lead">
+          <div class="no"></div>
+          <div class="ttl">Pemisahan suara pria–wanita (PCA)</div>
+          <div class="dsc">Pendekatan klasik tanpa deep learning: memetakan ruang fitur audio, lalu memisahkan berdasarkan komponen utamanya.</div>
+          <div class="tag">Mentoring</div>
+        </div>
+        <div class="item" data-era="kampus" data-type="lead">
+          <div class="no"></div>
+          <div class="ttl">Environmental sound classification (CNN)</div>
+          <div class="dsc">Klasifikasi suara lingkungan dan ambient sebagai tugas besar bimbingan.</div>
+          <div class="tag">Mentoring</div>
+        </div>
+        <div class="item" data-era="kampus" data-type="lead">
+          <div class="no"></div>
+          <div class="ttl">Kontrol kemudi kapal — ANN model reference LQR</div>
+          <div class="dsc">Membimbing tugas akhir yang menggabungkan teori kontrol modern dengan neural network untuk dinamika rudder kapal.</div>
+          <div class="tag">Mentoring</div>
+        </div>
+
+        <div class="grp" data-era="bk-rnd">± 2022 — 2023 <span>· Bahasakita, RnD Staff</span></div>
+        <div class="item" data-era="bk-rnd" data-type="service">
+          <div class="no"></div>
+          <div class="ttl">Whisper inference acceleration</div>
+          <div class="dsc">Codebase Whisper dibedah untuk mencari bottleneck, lalu berpindah ke engine berbasis C/C++ — faster-whisper dan CTranslate2 — untuk memangkas overhead Python.</div>
+          <div class="tag">Service</div>
+        </div>
+        <div class="item" data-era="bk-rnd" data-type="service">
+          <div class="no"></div>
+          <div class="ttl">Code-switching transcription</div>
+          <div class="dsc">Language identification diproses paralel supaya akurasi tidak anjlok saat penutur berganti bahasa di tengah kalimat.</div>
+          <div class="tag">Service</div>
+        </div>
+        <div class="item" data-era="bk-rnd" data-type="service">
+          <div class="no"></div>
+          <div class="ttl">Streaming Pyannote diarization</div>
+          <div class="dsc">Pipeline batch dirombak jadi chunk-based streaming supaya diarization bisa jalan live, bukan setelah rekaman selesai.</div>
+          <div class="tag">Service</div>
+        </div>
+        <div class="item" data-era="bk-rnd" data-type="service">
+          <div class="no"></div>
+          <div class="ttl">Rich closed captioning</div>
+          <div class="dsc">Label non-speech — musik, suara lingkungan — ditambahkan supaya transkrip membawa konteks situasi, bukan cuma kata.</div>
+          <div class="tag">Service</div>
+        </div>
+        <div class="item" data-era="bk-rnd" data-type="service">
+          <div class="no"></div>
+          <div class="ttl">Hallucination reduction via WER</div>
+          <div class="dsc">Looping dan pengulangan kata pada Whisper ditekan dengan filter rule-based yang dipandu Word Error Rate.</div>
+          <div class="tag">Service</div>
+        </div>
+        <div class="item" data-era="bk-rnd" data-type="service">
+          <div class="no"></div>
+          <div class="ttl">Whisper streaming — parent–child model</div>
+          <div class="dsc">Arsitektur pengelolaan context window, buffer audio, dan hierarki chunk supaya model yang didesain untuk blok 30 detik bisa transkripsi streaming.</div>
+          <div class="tag">Service</div>
+        </div>
+
+        <div class="grp" data-era="bk-produk">± 2023 — 2024 <span>· Bahasakita, Divisi Produk</span></div>
+        <div class="item" data-era="bk-produk" data-type="service">
+          <div class="no"></div>
+          <div class="ttl">Microservice worker transcription</div>
+          <div class="dsc">Redis sebagai message queue, MongoDB sebagai status store, threading untuk paralel, semaphore untuk membatasi concurrent process agar resource tidak habis.</div>
+          <div class="tag">Service</div>
+        </div>
+        <div class="item" data-era="bk-produk" data-type="service">
+          <div class="no"></div>
+          <div class="ttl">Stress test, race condition &amp; benchmark</div>
+          <div class="dsc">Redis queue diuji sampai bebas race condition; model dan service di-benchmark dalam satu VM untuk memetakan batas concurrent process pada hardware nyata.</div>
+          <div class="tag">Service</div>
+        </div>
+        <div class="item" data-era="bk-produk" data-type="service">
+          <div class="no"></div>
+          <div class="ttl">Worker translation text-to-text</div>
+          <div class="dsc">Service worker terpisah dan terisolasi untuk penerjemahan teks.</div>
+          <div class="tag">Service</div>
+        </div>
+        <div class="item" data-era="bk-produk" data-type="service">
+          <div class="no"></div>
+          <div class="ttl">Worker diarization</div>
+          <div class="dsc">Service worker khusus pemisahan pembicara, siap dikonsumsi arsitektur utama.</div>
+          <div class="tag">Service</div>
+        </div>
+        <div class="item" data-era="bk-produk" data-type="produk">
+          <div class="no"></div>
+          <div class="ttl">Diktein — frontend produk</div>
+          <div class="dsc">Tujuh halaman dipegang sendiri: login terintegrasi Keycloak, landing, streaming transcription, upload + diarization, editor transkrip, translation, dan text-to-speech. React.js.</div>
+          <div class="tag">Produk</div>
+        </div>
+        <div class="item" data-era="bk-produk" data-type="service">
+          <div class="no"></div>
+          <div class="ttl">Integrasi &amp; maintenance end-to-end</div>
+          <div class="dsc">Menyambungkan frontend ke backend, backend ke service worker, lalu memeliharanya tetap hidup.</div>
+          <div class="tag">Service</div>
+        </div>
+        <div class="item" data-era="bk-produk" data-type="poc">
+          <div class="no"></div>
+          <div class="ttl">Speech-to-speech via radio intercom</div>
+          <div class="dsc">Project klien dengan empat peran sekaligus: UI/UX designer, frontend engineer, AI engineer, dan system analyst untuk integrasi perangkat radio komunikasi.</div>
+          <div class="tag">PoC</div>
+        </div>
+
+        <div class="grp" data-era="2024">2024 <span>· Ajari Technologies, AI Engineer Staff</span></div>
+        <div class="item" data-era="2024" data-type="produk">
+          <div class="no"></div>
+          <div class="ttl">SeeU — realtime transcription &amp; speech-to-speech</div>
+          <div class="dsc">Dibangun di atas WebSocket murni, lalu di-refactor ke Socket.IO demi reconnection, room management, dan streaming event-driven yang lebih andal.</div>
+          <div class="tag">Produk</div>
+        </div>
+        <div class="item" data-era="2024" data-type="service">
+          <div class="no"></div>
+          <div class="ttl">Face recognition attendance</div>
+          <div class="dsc">Service presensi biometrik, diuji dengan JMeter untuk mengukur ambang throughput, latensi, dan konsumsi resource.</div>
+          <div class="tag">Service</div>
+        </div>
+        <div class="item" data-era="2024" data-type="poc">
+          <div class="no"></div>
+          <div class="ttl">NISA — PoC speech-to-speech multi-agent</div>
+          <div class="dsc">Salah satu yang pertama di Indonesia untuk kategori ini. Website dan integrasi Socket.IO dipegang sendiri. <span class="ms">Selesai dalam 1 minggu.</span></div>
+          <div class="tag">PoC</div>
+        </div>
+        <div class="item" data-era="2024" data-type="produk">
+          <div class="no"></div>
+          <div class="ttl">Routing multi-agent NISA</div>
+          <div class="dsc">Router niat yang melempar permintaan pengguna ke agent yang tepat, dengan function tool calling di atas pola ReAct.</div>
+          <div class="tag">Produk</div>
+        </div>
+        <div class="item" data-era="2024" data-type="produk">
+          <div class="no"></div>
+          <div class="ttl">Agent Maps</div>
+          <div class="dsc">Tanya lokasi, minta rekomendasi tempat, pilih salah satu, lalu dapat petunjuk jalan — semua di dalam percakapan suara.</div>
+          <div class="tag">Produk</div>
+        </div>
+        <div class="item" data-era="2024" data-type="produk">
+          <div class="no"></div>
+          <div class="ttl">Agent Call Reservation</div>
+          <div class="dsc">Agent menelepon nomor tujuan lewat Twilio dan benar-benar melakukan reservasi meja ke restoran.</div>
+          <div class="tag">Produk</div>
+        </div>
+        <div class="item" data-era="2024" data-type="produk">
+          <div class="no"></div>
+          <div class="ttl">Agent Open Knowledge</div>
+          <div class="dsc">Pencarian informasi cepat dan real-time ke internet saat pengetahuan model tidak cukup.</div>
+          <div class="tag">Produk</div>
+        </div>
+        <div class="item" data-era="2024" data-type="produk">
+          <div class="no"></div>
+          <div class="ttl">Agent Perpajakan</div>
+          <div class="dsc">Knowledge perundang-undangan pajak Indonesia plus simulasi perhitungan, di dalam assistant yang sama.</div>
+          <div class="tag">Produk</div>
+        </div>
+        <div class="item" data-era="2024" data-type="produk">
+          <div class="no"></div>
+          <div class="ttl">Agent Translation</div>
+          <div class="dsc">Menjembatani percakapan multilingual secara langsung.</div>
+          <div class="tag">Produk</div>
+        </div>
+        <div class="item" data-era="2024" data-type="produk">
+          <div class="no"></div>
+          <div class="ttl">Agent MoM</div>
+          <div class="dsc">Mencatat rapat, menyusun notulen, lalu bisa ditanya kembali soal isi rapat itu.</div>
+          <div class="tag">Produk</div>
+        </div>
+        <div class="item" data-era="2024" data-type="produk">
+          <div class="no"></div>
+          <div class="ttl">Persona kontekstual NISA</div>
+          <div class="dsc">Sadar waktu, lokasi, dan nama penggunanya — sapaannya menyesuaikan pagi atau malam, dan nadanya empatik. Multi-bahasa.</div>
+          <div class="tag">Produk</div>
+        </div>
+        <div class="item" data-era="2024" data-type="poc">
+          <div class="no"></div>
+          <div class="ttl">Voice cloning &amp; voice conversion</div>
+          <div class="dsc">Eksperimen mereplikasi karakter vokal dari sampel audio pendek.</div>
+          <div class="tag">PoC</div>
+        </div>
+        <div class="item" data-era="2024" data-type="poc">
+          <div class="no"></div>
+          <div class="ttl">TTS Bahasa Indonesia</div>
+          <div class="dsc">Pipeline training text-to-speech memakai dataset suara audiobook berbahasa Indonesia.</div>
+          <div class="tag">PoC</div>
+        </div>
+        <div class="item" data-era="2024" data-type="poc">
+          <div class="no"></div>
+          <div class="ttl">Pengukuran batu bata di conveyor</div>
+          <div class="dsc">Computer vision mengukur dimensi batu bata yang bergerak di jalur produksi, tanpa menghentikan conveyor.</div>
+          <div class="tag">PoC</div>
+        </div>
+        <div class="item" data-era="2024" data-type="poc">
+          <div class="no"></div>
+          <div class="ttl">Terjemahan dokumen tanpa merusak layout</div>
+          <div class="dsc">DocLayout untuk segmentasi struktur, OCR untuk teks berkoordinat, dan penyesuaian bounding box supaya hasil terjemahan pas tanpa tumpang tindih.</div>
+          <div class="tag">PoC</div>
+        </div>
+        <div class="item" data-era="2024" data-type="poc">
+          <div class="no"></div>
+          <div class="ttl">Web GIS smart analytics — BPBD Jakarta</div>
+          <div class="dsc">Antarmuka spasial untuk memetakan daerah potensi banjir dan mendukung penanganan bencana.</div>
+          <div class="tag">PoC</div>
+        </div>
+        <div class="item" data-era="2024" data-type="poc">
+          <div class="no"></div>
+          <div class="ttl">Speech-to-speech wake word — klien UAE</div>
+          <div class="dsc">Demo web interaktif yang aktif lewat kata kunci khusus, untuk pasar Timur Tengah.</div>
+          <div class="tag">PoC</div>
+        </div>
+        <div class="item" data-era="2024" data-type="poc">
+          <div class="no"></div>
+          <div class="ttl">AI-powered LMS demo</div>
+          <div class="dsc">Assistant terhubung ke data trainee dan trainer, menyajikan analisis performa dan kompetensi keduanya.</div>
+          <div class="tag">PoC</div>
+        </div>
+
+        <div class="grp" data-era="2025">2025 <span>· Ajari Technologies, Lead AI Engineer</span></div>
+        <div class="item" data-era="2025" data-type="lead">
+          <div class="no"></div>
+          <div class="ttl">Memimpin tim AI</div>
+          <div class="dsc">Koordinasi dengan tim AI internal, PM, divisi lain, dan manajemen. Membagi task, menentukan strategi teknis, mengalokasikan personel, dan membimbing engineer.</div>
+          <div class="tag">Lead</div>
+        </div>
+        <div class="item" data-era="2025" data-type="produk">
+          <div class="no"></div>
+          <div class="ttl">Bappenas — notulen dengan speaker recognition</div>
+          <div class="dsc">Transkrip rapat real-time yang terikat langsung ke nama pembicara, bukan sekadar label "Speaker 1".</div>
+          <div class="tag">Produk</div>
+        </div>
+        <div class="item" data-era="2025" data-type="produk">
+          <div class="no"></div>
+          <div class="ttl">Learning Guideline System</div>
+          <div class="dsc">Personalisasi pembelajaran untuk beberapa kategori disabilitas belajar, dengan output berupa susunan modul sampai aktivitas belajar.</div>
+          <div class="tag">Produk</div>
+        </div>
+        <div class="item" data-era="2025" data-type="poc">
+          <div class="no"></div>
+          <div class="ttl">Empathic Education Assistant — Azerbaijan</div>
+          <div class="dsc">Demo untuk Ministry of Science and Education: assistant yang memberi pemahaman dan materi dasar dengan nada empatik.</div>
+          <div class="tag">PoC</div>
+        </div>
+        <div class="item" data-era="2025" data-type="poc">
+          <div class="no"></div>
+          <div class="ttl">Demo multimodal — klien Kazakhstan</div>
+          <div class="dsc">Transcription, text analysis, deteksi anomali, dan sentiment dari input audio, video, maupun artikel. Frontend dan AI service sekaligus. <span class="ms">Selesai dalam 4 jam.</span></div>
+          <div class="tag">PoC</div>
+        </div>
+        <div class="item" data-era="2025" data-type="service">
+          <div class="no"></div>
+          <div class="ttl">Parse &amp; Index buku pelajaran nasional</div>
+          <div class="dsc">Seluruh buku teks sekolah Azerbaijan diekstrak dan diindeks menjadi basis pengetahuan yang bisa dipanggil assistant.</div>
+          <div class="tag">Service</div>
+        </div>
+        <div class="item" data-era="2025" data-type="produk">
+          <div class="no"></div>
+          <div class="ttl">AI Assistant tiga role — Azerbaijan</div>
+          <div class="dsc">Student, teacher, dan parent, masing-masing dengan persona dan set fitur sendiri di atas indeks buku nasional.</div>
+          <div class="tag">Produk</div>
+        </div>
+        <div class="item" data-era="2025" data-type="produk">
+          <div class="no"></div>
+          <div class="ttl">AI Question Generator</div>
+          <div class="dsc">Menyusun soal otomatis dari materi yang sudah terindeks.</div>
+          <div class="tag">Produk</div>
+        </div>
+        <div class="item" data-era="2025" data-type="produk">
+          <div class="no"></div>
+          <div class="ttl">AI Automate Scoring</div>
+          <div class="dsc">Penilaian jawaban dan tugas secara otomatis, terhubung ke sistem yang sama.</div>
+          <div class="tag">Produk</div>
+        </div>
+        <div class="item" data-era="2025" data-type="lead">
+          <div class="no"></div>
+          <div class="ttl">Delivery &amp; koordinasi lintas negara</div>
+          <div class="dsc">Menyerahkan sistem ke tim kementerian, berkonsolidasi dengan vendor lokal Azerbaijan, dan mengatur ritme tim dengan selisih tiga jam zona waktu.</div>
+          <div class="tag">Lead</div>
+        </div>
+        <div class="item" data-era="2025" data-type="service">
+          <div class="no"></div>
+          <div class="ttl">Strategi deployment on-premise</div>
+          <div class="dsc">Alokasi GPU, pemanfaatan MIG untuk membagi kapasitas fisik jadi instance terisolasi, dan pembagian resource antar-service di infrastruktur klien.</div>
+          <div class="tag">Service</div>
+        </div>
+        <div class="item" data-era="2025" data-type="produk">
+          <div class="no"></div>
+          <div class="ttl">AI Onboarding &amp; Assistant LearnXpert LnD</div>
+          <div class="dsc">Arsitektur AI untuk showcase di GITEX 2025, dengan pembagian tim yang disusun agar demo siap tepat waktu.</div>
+          <div class="tag">Produk</div>
+        </div>
+        <div class="item" data-era="2025" data-type="produk">
+          <div class="no"></div>
+          <div class="ttl">NISA V2</div>
+          <div class="dsc">Antarmuka baru total dan reasoning pipeline yang lebih komprehensif untuk tugas multi-langkah.</div>
+          <div class="tag">Produk</div>
+        </div>
+        <div class="item" data-era="2025" data-type="produk">
+          <div class="no"></div>
+          <div class="ttl">Product journey LearnXpert LnD</div>
+          <div class="dsc">Tiga bulan sebagai bagian tim produk: research, planning, penyusunan journey dan proses bisnis, sampai mockup di Figma Make.</div>
+          <div class="tag">Produk</div>
+        </div>
+        <div class="item" data-era="2025" data-type="poc">
+          <div class="no"></div>
+          <div class="ttl">LearnXpert Education "Garuda"</div>
+          <div class="dsc">Platform pendidikan skala nasional untuk empat role — student, teacher, parent, government — lengkap dengan peta talenta dan rekomendasi kebijakan, persona lokal Indonesia. <span class="ms">4 hari end-to-end.</span></div>
+          <div class="tag">PoC</div>
+        </div>
+        <div class="item" data-era="2025" data-type="poc">
+          <div class="no"></div>
+          <div class="ttl">LearnXpert Military</div>
+          <div class="dsc">Design system bertema militer plus mapping intelligence: simulasi kesiapan kadet terhadap kondisi bencana dan rekomendasi lokasi deployment. <span class="ms">4 hari end-to-end.</span></div>
+          <div class="tag">PoC</div>
+        </div>
+
+        <div class="grp" data-era="2026">2026 <span>· Ajari Technologies &amp; project pribadi</span></div>
+        <div class="item" data-era="2026" data-type="lead">
+          <div class="no"></div>
+          <div class="ttl">Tim AI — divisi terbaik, Town Hall 2026</div>
+          <div class="dsc">Tim yang dipimpin terpilih sebagai divisi terbaik di perusahaan.</div>
+          <div class="tag">Lead</div>
+        </div>
+        <div class="item" data-era="2026" data-type="poc">
+          <div class="no"></div>
+          <div class="ttl">Ketahanan tambang &amp; mineral</div>
+          <div class="dsc">Titik pertambangan Kalimantan diperiksa terhadap AMDAL dan hutan lindung, plus estimasi revenue dan valuasi cadangan yang belum dieksploitasi. <span class="ms">3 hari.</span></div>
+          <div class="tag">PoC</div>
+        </div>
+        <div class="item" data-era="2026" data-type="produk">
+          <div class="no"></div>
+          <div class="ttl">AI Assistant Kementerian Pertahanan</div>
+          <div class="dsc">On-premise dan air-gapped: geolocation intelligence, generasi chart dan tabel di dalam percakapan, serta analisis teks komprehensif secara streaming — tanpa koneksi internet.</div>
+          <div class="tag">Produk</div>
+        </div>
+        <div class="item" data-era="2026" data-type="produk">
+          <div class="no"></div>
+          <div class="ttl">AI Assistant Kabupaten Probolinggo</div>
+          <div class="dsc">Data pemerintah daerah dibaca lewat geolocation intelligence, grafik, tabel, dan analisis streaming untuk melihat gap dan perkembangan wilayah.</div>
+          <div class="tag">Produk</div>
+        </div>
+        <div class="item" data-era="2026" data-type="lead">
+          <div class="no"></div>
+          <div class="ttl">UAT leadership — Azerbaijan Ministry</div>
+          <div class="dsc">Menyusun strategi UAT, membagi beban tim, dan mengambil keputusan teknis cepat agar seluruh alur sistem lolos target kementerian.</div>
+          <div class="tag">Lead</div>
+        </div>
+        <div class="item" data-era="2026" data-type="produk">
+          <div class="no"></div>
+          <div class="ttl">AI Assistant end-to-end enterprise</div>
+          <div class="dsc">Frontend, backend, AI service, upload service, dan indexing service dibangun penuh. Satu akun satu perangkat lewat rotasi access token; indexing dipisah CPU-bound dan IO-bound; Redis Streams antar-worker dengan auto-scaling dari backlog antrean. <span class="ms">OCR 400 ms/halaman.</span></div>
+          <div class="tag">Produk</div>
+        </div>
+        <div class="item" data-era="2026" data-type="personal">
+          <div class="no"></div>
+          <div class="ttl">AI Education Games</div>
+          <div class="dsc">Materi pelajaran diubah otomatis menjadi beberapa mode permainan interaktif supaya anak belajar sambil bermain.</div>
+          <div class="tag">Pribadi</div>
+        </div>
+        <div class="item" data-era="2026" data-type="personal">
+          <div class="no"></div>
+          <div class="ttl">MindMap Assistant — AI Platform Education</div>
+          <div class="dsc">Ketik apa yang ingin dipelajari, AI menyusun mindmap dari node awal sampai goal. Tiap node berisi materi dan kuis; XP dari membaca dan mengerjakan membuka stage berikutnya.</div>
+          <div class="tag">Pribadi</div>
+        </div>
+        <div class="item" data-era="2026" data-type="personal">
+          <div class="no"></div>
+          <div class="ttl">NISA Next-Gen</div>
+          <div class="dsc">Harness agent dengan MCP, skill, persona, dan artefact. MCP tool untuk edukasi, guru, dan workspace menghasilkan worksheet, report, dan modul interaktif. Own Drive per user jadi pusat indexing untuk ask dan mention document. Dibangun end-to-end sampai MCP service.</div>
+          <div class="tag">Pribadi</div>
+        </div>
+
+      </div>
+      <p class="empty hide" id="empty">Tidak ada karya yang cocok dengan filter itu.</p>
+    </div>
+  </section>
+
+  <!-- ============ HOW I THINK ============ -->
+  <section class="sec" id="cara-kerja">
+    <div class="sec-head rv">
+      <p class="eyebrow">Cara kerja</p>
+      <h2>Pahami dalam, petakan luas, putuskan, lalu eksekusi cepat.</h2>
+    </div>
+    <div class="principles rv">
+      <div class="principle">
+        <h3>Multi-POV dulu</h3>
+        <p>Teknikal, jangka pendek versus panjang, flow process, kebutuhan integrasi, dan user journey — dipetakan sebelum menyentuh kode. Cara delivery ditentukan di sini, bukan di tengah jalan.</p>
+      </div>
+      <div class="principle">
+        <h3>Akar, bukan gejala</h3>
+        <p>Whisper lambat: bongkar codebase, bukan tambah server. K8s lemot: bedah CPU throttling, bukan tambah node. RAG jelek: perbaiki ekstraksinya, bukan tuning model.</p>
+      </div>
+      <div class="principle">
+        <h3>Penasaran yang tidak ditunda</h3>
+        <p>Pertanyaan iseng tentang cara kerja sesuatu sering dilempar begitu saja saat terpikir. Banyak keputusan arsitektur yang bisa diambil cepat justru karena pertanyaan berbulan-bulan sebelumnya.</p>
+      </div>
+      <div class="principle">
+        <h3>End-to-end</h3>
+        <p>Berpindah peran dalam satu project — UI/UX, frontend, AI service, arsitektur worker, sampai riset integrasi hardware. Bukan karena ingin mengerjakan semuanya, tapi karena di batas antar-bagian itulah masalah bersembunyi.</p>
+      </div>
+    </div>
+    <p class="pull">"Saya tidak menambal gejala. Saya membedah akarnya."</p>
+  </section>
+
+  <!-- ============ AI WORKFLOW ============ -->
+  <section class="sec" id="ai">
+    <div class="sec-head rv">
+      <p class="eyebrow">Bekerja dengan AI</p>
+      <h2>Yang menentukan hasil bukan panjang prompt, tapi pilihan polanya.</h2>
+      <p class="lede">Sebelum mengetik prompt pertama, pertanyaannya selalu sama: task ini termasuk pola yang mana? Decision tree itu berjalan lebih dulu — baru instruksi diberikan.</p>
+    </div>
+    <div class="pat-grid rv">
+      <div class="pat">
+        <div class="pat-row"><div class="pat-key">Pattern A</div><p><b>Vague, iterasi cepat.</b> Setup service atau backend yang polanya sudah jelas.</p></div>
+        <div class="pat-row"><div class="pat-key">Pattern B</div><p><b>Brainstorm dulu.</b> Keputusan arsitektur, sistem baru, trade-off yang belum selesai dipikirkan.</p></div>
+        <div class="pat-row"><div class="pat-key">Pattern C</div><p><b>Reference project.</b> Turunan dari sesuatu yang sudah pernah dibangun.</p></div>
+        <div class="pat-row"><div class="pat-key">Pattern D</div><p><b>Pelajari dokumennya.</b> Bergantung pada brand, API, atau riset eksternal.</p></div>
+        <div class="pat-row"><div class="pat-key">Pattern E.1</div><p><b>Spesifikasi di depan.</b> High-stakes, dan arahnya sudah matang sejak awal.</p></div>
+      </div>
+      <aside class="tree">
+        <svg viewBox="0 0 320 240" role="img" aria-label="Pohon keputusan menuju Pattern A, C, D, atau B">
+          <rect class="node-hot" x="14" y="8" width="180" height="30" rx="2"/>
+          <text x="26" y="27" fill="#D9E0EC" font-family="IBM Plex Mono, monospace" font-size="10">pola sudah standar?</text>
+          <path class="edge" d="M194,23 L246,23"/>
+          <text x="200" y="18" fill="#7B8AA6" font-family="IBM Plex Mono, monospace" font-size="9">ya</text>
+          <rect class="node" x="246" y="10" width="60" height="26" rx="2"/>
+          <text x="270" y="27" fill="#6FD3C7" font-family="IBM Plex Mono, monospace" font-size="11">A</text>
+          <path class="edge" d="M104,38 L104,70"/>
+          <text x="110" y="58" fill="#7B8AA6" font-family="IBM Plex Mono, monospace" font-size="9">tidak</text>
+          <rect class="node-hot" x="14" y="70" width="180" height="30" rx="2"/>
+          <text x="26" y="89" fill="#D9E0EC" font-family="IBM Plex Mono, monospace" font-size="10">ada project serupa?</text>
+          <path class="edge" d="M194,85 L246,85"/>
+          <text x="200" y="80" fill="#7B8AA6" font-family="IBM Plex Mono, monospace" font-size="9">ya</text>
+          <rect class="node" x="246" y="72" width="60" height="26" rx="2"/>
+          <text x="270" y="89" fill="#6FD3C7" font-family="IBM Plex Mono, monospace" font-size="11">C</text>
+          <path class="edge" d="M104,100 L104,132"/>
+          <text x="110" y="120" fill="#7B8AA6" font-family="IBM Plex Mono, monospace" font-size="9">tidak</text>
+          <rect class="node-hot" x="14" y="132" width="180" height="30" rx="2"/>
+          <text x="26" y="151" fill="#D9E0EC" font-family="IBM Plex Mono, monospace" font-size="10">ada dokumen sumber?</text>
+          <path class="edge" d="M194,147 L246,147"/>
+          <text x="200" y="142" fill="#7B8AA6" font-family="IBM Plex Mono, monospace" font-size="9">ya</text>
+          <rect class="node" x="246" y="134" width="60" height="26" rx="2"/>
+          <text x="270" y="151" fill="#6FD3C7" font-family="IBM Plex Mono, monospace" font-size="11">D</text>
+          <path class="edge" d="M104,162 L104,194"/>
+          <text x="110" y="182" fill="#7B8AA6" font-family="IBM Plex Mono, monospace" font-size="9">tidak</text>
+          <rect class="node-hot" x="44" y="194" width="120" height="30" rx="2"/>
+          <text x="76" y="213" fill="#FFB454" font-family="IBM Plex Mono, monospace" font-size="11">Pattern B</text>
+        </svg>
+        <p>Ragu di antara dua pola? Itu tandanya task-nya yang belum jelas — mulai dari B.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="foot" id="kontak">
+    <p class="eyebrow rv">Selanjutnya</p>
+    <h2 class="rv">Sedang mencari batas berikutnya.</h2>
+    <p class="lede rv">Arah jangka panjangnya: merancang dan menskalakan sistem AI yang bukan cuma pintar, tapi terpakai, andal, terintegrasi, dan berarti bagi organisasi yang menjalankannya.</p>
+    <div class="foot-links rv">
+      <a href="mailto:">Email</a>
+      <a href="https://github.com/zanjabil2502">GitHub</a>
+      <a href="#">LinkedIn</a>
+      <a href="#">Resume</a>
+    </div>
+    <div class="colophon">
+      <span>Zanjabila · AI Systems Engineer</span>
+      <span>Eksperimen desain v2 · konten dari .docs/content</span>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+(function(){
+  var items = Array.prototype.slice.call(document.querySelectorAll('.item'));
+  var groups = Array.prototype.slice.call(document.querySelectorAll('.grp'));
+  var countEl = document.getElementById('count');
+  var emptyEl = document.getElementById('empty');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var total = items.length;
+  var fType = 'all', fEra = 'all';
+
+  // fixed catalogue numbers, assigned once so filtering never renumbers
+  items.forEach(function(el, i){
+    el.querySelector('.no').textContent = String(i + 1).padStart(2, '0');
+  });
+
+  // build the histogram from the catalogue itself
+  var eras = [];
+  groups.forEach(function(g){
+    var era = g.dataset.era;
+    var label = g.firstChild.textContent.trim();
+    var sub = g.querySelector('span') ? g.querySelector('span').textContent.replace('· ', '') : '';
+    eras.push({ era: era, label: label, sub: sub, n: items.filter(function(it){ return it.dataset.era === era; }).length });
+  });
+  var hist = document.getElementById('hist');
+  eras.forEach(function(e){
+    var b = document.createElement('button');
+    b.className = 'bar';
+    b.type = 'button';
+    b.setAttribute('aria-pressed', 'false');
+    b.dataset.era = e.era;
+    b.setAttribute('aria-label', e.label + ', ' + e.n + ' karya');
+    var fill = '<div class="bar-fill" aria-hidden="true">' + new Array(e.n + 1).join('<i></i>') + '</div>';
+    b.innerHTML = fill +
+      '<div><div class="bar-n">' + e.n + '</div>' +
+      '<div class="bar-l">' + e.label + '</div>' +
+      '<div class="bar-l" style="opacity:.7">' + e.sub + '</div></div>';
+    hist.appendChild(b);
+  });
+
+  function apply(){
+    var shown = 0;
+    items.forEach(function(el){
+      var ok = (fType === 'all' || el.dataset.type === fType) &&
+               (fEra === 'all' || el.dataset.era === fEra);
+      el.classList.toggle('hide', !ok);
+      if (ok) shown++;
+    });
+    groups.forEach(function(g){
+      var any = items.some(function(it){ return it.dataset.era === g.dataset.era && !it.classList.contains('hide'); });
+      g.classList.toggle('hide', !any);
+    });
+    countEl.innerHTML = 'Menampilkan <b>' + shown + '</b> dari ' + total;
+    emptyEl.classList.toggle('hide', shown !== 0);
+  }
+
+  chips.forEach(function(c){
+    c.addEventListener('click', function(){
+      fType = c.dataset.f;
+      chips.forEach(function(o){ o.setAttribute('aria-pressed', String(o === c)); });
+      apply();
+    });
+  });
+
+  hist.addEventListener('click', function(ev){
+    var b = ev.target.closest('.bar');
+    if (!b) return;
+    fEra = (fEra === b.dataset.era) ? 'all' : b.dataset.era;
+    Array.prototype.forEach.call(hist.children, function(o){
+      o.setAttribute('aria-pressed', String(o.dataset.era === fEra));
+    });
+    apply();
+  });
+
+  apply();
+
+  // era headings get a real outline level so screen readers can jump between them
+  groups.forEach(function(g){ g.setAttribute('role','heading'); g.setAttribute('aria-level','3'); });
+
+  // mark the section currently in view in the nav
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-links a'));
+  var targets = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  if (targets.every(Boolean)) {
+    var spy = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (!e.isIntersecting) return;
+        var i = targets.indexOf(e.target);
+        navLinks.forEach(function(a, j){ a.classList.toggle('on', j === i); });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    targets.forEach(function(t){ spy.observe(t); });
+  }
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
+  document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+})();
+</script>
+
+</body>
+</html>

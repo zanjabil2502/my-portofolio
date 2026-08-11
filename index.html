@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Zanjabila, AI Systems Engineer</title>
+    <meta
+      name="description"
+      content="The model is the start, the system is the work. A complete catalog of 69 works from 2018 to 2026, from acoustic signal segmentation through to on premise AI products."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%23EDEFF3'/%3E%3Cpath d='M3 12 L5 12 L6.5 6 L8 18 L9.5 8 L11 16 L12.5 11 L14 12.5 L15.5 12 L18 12' fill='none' stroke='%232130DC' stroke-width='1.5' stroke-linecap='round'/%3E%3Ccircle cx='20' cy='12' r='2' fill='none' stroke='%232130DC' stroke-width='1.5'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      // Set tema sebelum paint pertama supaya tidak ada kedip putih.
+      (function () {
+        var s = localStorage.getItem('zb-theme')
+        var m = s === 'light' || s === 'dark'
+          ? s
+          : window.matchMedia('(prefers-color-scheme: dark)').matches
+            ? 'dark'
+            : 'light'
+        document.documentElement.setAttribute('data-theme', m)
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
