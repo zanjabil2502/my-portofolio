@@ -9,6 +9,28 @@
   "name": "my-portofolio",
   "compatibility_date": "2026-08-11",
 
+  // Alamat gratis my-portofolio.<subdomain>.workers.dev. Sudah global sejak
+  // deploy pertama, sama seperti domain kustom. Berguna untuk memastikan
+  // situsnya hidup sebelum menyentuh DNS domain sendiri. Setel false kalau
+  // suatu saat kamu hanya mau situsnya dijangkau lewat domain sendiri.
+  "workers_dev": true,
+
+  // Domain kustom. Lepas komentar dan ganti hostname-nya, lalu deploy.
+  // Cloudflare membuat record DNS dan menerbitkan sertifikatnya sendiri,
+  // jadi tidak ada CNAME yang perlu kamu tulis manual.
+  //
+  // Syaratnya domain tersebut sudah jadi zona aktif di akun Cloudflare ini,
+  // artinya nameserver di registrar sudah menunjuk ke Cloudflare. Kalau belum,
+  // deploy akan gagal dengan keluhan zona tidak ditemukan.
+  //
+  // Ditulis di sini, bukan diklik di dashboard, supaya domainnya ikut terekam
+  // di repo dan bisa dipulihkan tanpa mengingat ingat menu mana yang dulu
+  // ditekan.
+  //
+  // "routes": [
+  //   { "pattern": "portfolio.domainkamu.com", "custom_domain": true }
+  // ],
+
   "assets": {
     "directory": "./dist",
 

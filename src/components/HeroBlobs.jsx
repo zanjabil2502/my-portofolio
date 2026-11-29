@@ -180,7 +180,7 @@ export default function HeroBlobs() {
         className="absolute left-1/2 top-1/2 -z-10 h-[86%] w-[86%] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-60"
         style={{
           background:
-            'radial-gradient(circle, rgb(110 134 255 / 0.42) 0%, rgb(79 70 229 / 0.16) 45%, transparent 70%)',
+            'radial-gradient(circle, rgb(103 232 249 / 0.42) 0%, rgb(3 105 161 / 0.16) 45%, transparent 70%)',
           filter: 'blur(34px)',
         }}
       />
@@ -191,8 +191,8 @@ export default function HeroBlobs() {
       <svg ref={group} viewBox="0 0 100 100" className="block h-full w-full will-change-transform">
         <defs>
           <linearGradient id="orb-fill" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#4F46E5" />
-            <stop offset="100%" stopColor="#7B8CFF" />
+            <stop offset="0%" stopColor="#0891B2" />
+            <stop offset="100%" stopColor="#1D4ED8" />
           </linearGradient>
         </defs>
 

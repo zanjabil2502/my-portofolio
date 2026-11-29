@@ -6,7 +6,7 @@
 // 3. Confident in tone without overselling. No em dash.
 
 export const greeting =
-  'Hi, glad you stopped by. I am here to walk you through Zanjabila work, from real time speech pipelines to AI systems that run with no internet at all. Pick one of the prompts below, or ask whatever you are curious about.'
+  'Hi, glad you stopped by. I am here to walk you through Zanjabila work, from real time speech pipelines to AI systems running on premise. Pick one of the prompts below, or ask whatever you are curious about.'
 
 /**
  * Responses for questions outside what is recognised.
@@ -83,7 +83,7 @@ export const intents = [
     ],
     strong: ['redis', 'kubernetes', 'mongodb', 'stack'],
     answer:
-      'On the AI side: harness agents, workflow graphs, MCP, vLLM for local models, plus Whisper and its derivatives. On the systems side: Redis Streams, MongoDB, Kubernetes, deployment on premise through to air gapped. On the product side: React, Next.js, Tailwind, Socket.IO.',
+      'On the AI side: harness agents, workflow graphs, MCP, vLLM for local models, plus Whisper and its derivatives. On the systems side: Redis Streams, MongoDB, Kubernetes, deployment on premise. On the product side: React, Next.js, Tailwind, Socket.IO.',
     followups: ['performa', 'karya', 'fokus'],
   },
   {
@@ -103,7 +103,7 @@ export const intents = [
     patterns: ['project', 'challenging', 'hardest', 'portfolio', 'best work', 'has he built'],
     strong: ['project', 'challenging', 'hardest', 'portfolio'],
     answer:
-      'Two stand out. The Ministry of Defense assistant that had to run air gapped with no internet connection at all, and the Azerbaijan Ministry platform that required parsing the entire national textbook corpus and then serving three distinct personas within three months.',
+      'Two stand out. The Azerbaijan Ministry platform, which required parsing the entire national textbook corpus and then serving three distinct personas within three months, and the enterprise assistant platform, where indexing had to be split by load to hold OCR at 400 ms per page.',
     followups: ['pemerintah', 'internasional', 'cepat'],
   },
   {
@@ -115,14 +115,12 @@ export const intents = [
       'ministry',
       'public sector',
       'bappenas',
-      'kemenhan',
       'probolinggo',
       'bpbd',
-      'defense',
     ],
-    strong: ['bappenas', 'kemenhan', 'probolinggo', 'bpbd', 'government'],
+    strong: ['bappenas', 'probolinggo', 'bpbd', 'government'],
     answer:
-      'The Ministry of Defense for the air gapped assistant, Bappenas for meeting minutes with speaker recognition, Kabupaten Probolinggo for regional data analysis, and BPBD DKI Jakarta for flood risk mapping.',
+      'Bappenas for meeting minutes with speaker recognition, Kabupaten Probolinggo for regional data analysis, and BPBD DKI Jakarta for flood risk mapping.',
     followups: ['karya', 'internasional', 'stack'],
   },
   {
@@ -237,7 +235,7 @@ export const intents = [
     patterns: ['who are you', 'what are you', 'are you a bot', 'what is this'],
     strong: ['who are you', 'what are you', 'are you a bot'],
     answer:
-      'I am a small guide inside this portfolio. My job is a single one: helping you find the relevant part without scrolling through 69 works one at a time.',
+      'I am a small guide inside this portfolio. My job is a single one: helping you find the relevant part without scrolling through every work one at a time.',
     followups: ['siapa', 'karya', 'cara-kerja'],
   },
   {

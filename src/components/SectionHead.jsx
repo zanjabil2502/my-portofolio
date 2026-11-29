@@ -1,37 +1,47 @@
 import { cn } from '@/lib/utils'
 
 /**
- * Kepala seksi dengan nomor urut.
+ * Label kecil di atas judul seksi, dengan nomor urut.
  *
  * Nomor bukan hiasan. Halaman ini panjang, dan angka memberi tahu pembaca
- * ada di bagian ke berapa, sesuatu yang tidak bisa disampaikan judul mana pun
- * sendirian.
+ * ada di bagian ke berapa. tone="dark" dipakai di atas panel gelap dan foto.
  */
-export function Eyebrow({ no, children, className }) {
+export function Eyebrow({ no, children, className, tone }) {
   return (
     <p
       className={cn(
-        'mb-4 flex items-baseline gap-3 font-mono text-xs uppercase tracking-[0.2em] text-ultra',
+        'eyebrow mb-3 mt-0 flex items-center gap-2',
+        tone === 'dark' ? 'text-cyan-100' : 'text-ultra',
         className,
       )}
     >
-      {no && <span className="tabular-nums opacity-70">{no}</span>}
-      <span aria-hidden="true" className="h-px w-6 translate-y-[-3px] bg-ultra" />
+      {no && <span className="font-mono text-xs font-normal tabular-nums opacity-70">{no}</span>}
       {children}
     </p>
   )
 }
 
-/**
- * Pemisah antar seksi: garis rambut dengan satu tanda sudut di kiri.
- * Ruang kosong saja membuat tujuh seksi terasa mengalir tanpa batas,
- * dan pembaca kehilangan rasa sudah menyelesaikan satu bagian.
- */
-export function Divider() {
+/** Kepala seksi: label, judul (boleh berisi satu frasa text-grad), dan pengantar opsional. */
+export function SectionHead({ no, eyebrow, title, children, className, tone }) {
+  const dark = tone === 'dark'
   return (
-    <span
-      aria-hidden="true"
-      className="absolute left-0 top-0 h-2 w-2 border-l border-t border-ultra"
-    />
+    <div className={cn('mb-10 md:mb-14', className)}>
+      <Eyebrow no={no} tone={tone}>
+        {eyebrow}
+      </Eyebrow>
+      <h2
+        className={cn(
+          'max-w-3xl text-[clamp(28px,4vw,46px)] font-semibold leading-tight',
+          dark && 'text-white',
+        )}
+      >
+        {title}
+      </h2>
+      {children && (
+        <p className={cn('mb-0 mt-4 max-w-[68ch] text-lg leading-relaxed', dark ? 'text-white/85' : 'text-muted')}>
+          {children}
+        </p>
+      )}
+    </div>
   )
 }

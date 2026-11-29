@@ -24,6 +24,93 @@ export const profile = {
   pengalaman: '5 years',
 }
 
+// Strengths shown in the hero. bukti is a fact already recorded in eras below,
+// so each claim can be traced to a work in the catalog.
+export const strengths = [
+  {
+    judul: 'Fast Delivery',
+    isi: 'Working prototypes reach the client in days, with frontend and AI service built in a single pass.',
+    bukti: 'Multimodal demo delivered in 4 hours',
+  },
+  {
+    judul: 'End To End Ownership',
+    isi: 'Interface, AI service, workers, and infrastructure held by one person, so nothing is lost at the seams.',
+    bukti: 'Seven product pages owned single handedly',
+  },
+  {
+    judul: 'Product Minded',
+    isi: 'Feature ideas, user journeys, process flows, and first mockups come before the system design, not after.',
+    bukti: 'Three months embedded in the product team',
+  },
+  {
+    judul: 'Team Leadership',
+    isi: 'Leading the AI team since January 2025, across divisions, vendors, and three time zones.',
+    bukti: 'Best Division Award, Town Hall 2026',
+  },
+]
+
+// Side projects, built independently. Public, so they are named.
+export const sideProjects = [
+  {
+    nama: 'Rumbel',
+    judul: 'A management system for tutoring centres',
+    isi: 'A side project I build and sell on my own: a landing page plus a management app for tutoring centres. An owner can open the demo, sign in as admin, tutor, or parent, and picture their own business inside it.',
+    poin: [
+      'Students, tutors, study groups, and schedules in one place',
+      'Attendance and progress reports that parents can follow',
+      'Tuition invoices, a cash book, and tutor payroll',
+      'Report cards, invoices, and payslips as PDF',
+    ],
+    tags: ['White label from one config file', 'Four visual themes', 'Cloudflare Workers and D1', 'Demo resets every night'],
+    links: [
+      { label: 'Open the live demo', href: 'https://app.rumbel.web.id' },
+      { label: 'See the landing page', href: 'https://rumbel.web.id' },
+    ],
+    shot: {
+      id: 'rumbel',
+      bar: 'app.rumbel.web.id',
+      alt: 'Admin dashboard of the tutoring centre app: active students, tutors, study groups, tuition collected, weekly sessions, and attendance per group',
+    },
+  },
+  {
+    nama: 'Claude Code Course',
+    judul: 'A reference course on working with an AI coding agent',
+    isi: 'A public course I wrote on Claude Code, built as a reference to come back to instead of slides used once. Most of it is backed by evidence from real use, such as team usage data and plugin audits, with a way to verify each figure yourself.',
+    poin: [
+      'Thirteen chapters in four parts, about 95 minutes of reading',
+      'From core concepts to cost, prompt patterns, and plugin audits',
+      'Reading paths for beginners, regular users, and setup clean ups',
+      'Quick summary, course map, and glossary',
+    ],
+    tags: ['English and Indonesian', 'Light and dark theme', 'Progress saved in the browser', 'Hosted on GitHub Pages'],
+    links: [{ label: 'Open the course', href: 'https://zanjabil2502.github.io/claude-code-course/' }],
+    shot: {
+      id: 'course',
+      bar: 'zanjabil2502.github.io/claude-code-course',
+      alt: 'Home page of the Claude Code Course: title, reading statistics, progress bar, and the chapter list grouped into parts',
+    },
+  },
+  {
+    nama: 'AI-Workspace',
+    judul: 'Documents and slides written and edited with an AI agent',
+    isi: 'A side project: a document editor and a slide editor that run in the browser, with an AI agent that writes and edits from your own files. A personal drive indexes those files so the agent can read and cite them, and several people can work on the same file live.',
+    poin: [
+      'Word and PowerPoint style editors running in the browser',
+      'An agent that plans, researches, writes, and reviews',
+      'A drive that indexes files for search and citations',
+      'Live collaboration, discussion, and version history',
+    ],
+    tags: ['Editor engines in WebAssembly', 'Accounts, organisations, and roles', 'Exports to Word, PDF, and more', 'Not public yet'],
+    links: [],
+    shot: {
+      id: 'workspace',
+      bar: 'AI-Workspace · document editor',
+      aspect: 'aspect-[16/9]',
+      alt: 'Document editor with a page thumbnail on the left, a report with a heading, bullet list, table, and figure in the centre, and a design panel on the right',
+    },
+  },
+]
+
 export const publikasi = [
   {
     judul: 'Cross Dataset COVID 19 Transfer Learning With Data Augmentation',
@@ -47,6 +134,151 @@ export const publikasi = [
   },
 ]
 
+// Capabilities, AI and frontend, as found in the assistant codebases, the
+// feature recap of the shared AI services, and the frontend apps. Some were built solo, some with the team.
+// Worded for a general reader: accurate to what was built, without internal
+// jargon and without product, project, or client names. grup orders the page.
+export const capabilities = [
+  {
+    grup: 'Assistants And Agents',
+    nama: 'Agent Harness',
+    isi: 'The system around the AI agent that keeps its work structured and reliable. Big tasks are split across specialist sub agents, each with its own skills, while the main agent stays in charge of the conversation.',
+    poin: ['Specialist sub agents for documents, sheets, and slides', 'Reusable skills for tables, charts, and diagrams', 'Live streamed answers that can be stopped midway'],
+  },
+  {
+    grup: 'Assistants And Agents',
+    nama: 'Human In The Loop',
+    isi: 'The AI stops and asks before doing costly work instead of guessing. It asks only for what is missing, waits for the answer, then continues from the same point.',
+    poin: ['Clarifying questions with ready made choices', 'Outline approval before writing starts', 'Paused work that survives a restart'],
+  },
+  {
+    grup: 'Assistants And Agents',
+    nama: 'Personalised AI Assistant',
+    isi: 'An assistant that adapts to each person. It understands who you are from a single sentence, then adjusts its menu, tone, and depth to your role and language.',
+    poin: ['Profile from one introduction sentence', 'Five roles, from student to government', 'Text, voice, and images in one session'],
+  },
+  {
+    grup: 'Assistants And Agents',
+    nama: 'Voice Assistant',
+    isi: 'A real time voice assistant you talk to and that talks back. Behind one voice, it hands each request to the right specialist agent.',
+    poin: ['Speech to speech in dozens of languages', 'Specialists for maps, translation, and meeting minutes', 'Places a phone call to make a reservation'],
+  },
+  {
+    grup: 'Assistants And Agents',
+    nama: 'AI Collaborators',
+    isi: 'Expert AI personas, such as a finance lead or a marketing lead, that join a group discussion. They give opinions, score ideas, draft plans, and ask each other when a question is outside their field.',
+    poin: ['Up to four experts in one room', 'Evaluation cards and action plans', 'Discussion recaps and catch up summaries'],
+  },
+  {
+    grup: 'Knowledge And Data',
+    nama: 'RAG And Document Q&A',
+    isi: 'Upload files and ask questions about them. Every answer shows the page it came from, and the source can be opened right at that page.',
+    poin: ['Personal drive with folders', 'Search within one file, a folder, or everything', 'Answers with page citations'],
+  },
+  {
+    grup: 'Knowledge And Data',
+    nama: 'Talk To Data',
+    isi: 'Ask about data in everyday language and get the answer as a chart, table, or map. The AI chooses the visual that fits, and every number it states is checked against the data.',
+    poin: ['Charts, tables, KPIs, heatmaps, and maps', 'Numbers verified against the source data', 'Analytics per role: class, school, and region'],
+  },
+  {
+    grup: 'Knowledge And Data',
+    nama: 'Web And Deep Research',
+    isi: 'Answers backed by sources from the web, academic papers, and private documents. For harder questions the AI runs a longer research pass and shows where each claim came from.',
+    poin: ['Web and academic paper search', 'Deep research with cited sources', 'Response modes from quick answers to guided learning'],
+  },
+  {
+    grup: 'Content Generation',
+    nama: 'Artefact Generation',
+    isi: 'Requests become real files, not just text in a chat. The AI plans an outline, writes each part, reviews it, then delivers a file that can be downloaded and edited.',
+    poin: ['Word, Excel, PowerPoint, and PDF files', 'Spreadsheets with working formulas', 'Editing documents and slides with AI in the browser'],
+  },
+  {
+    grup: 'Content Generation',
+    nama: 'Learning Content Generation',
+    isi: "Teaching material created from a short request or from the teacher's own book. Missing details are asked back as a form, then the material is built and ready to download.",
+    poin: ['Lesson slides with teacher notes', 'Practice worksheets and playable activities', 'Courses and microlearning modules'],
+  },
+  {
+    grup: 'Content Generation',
+    nama: 'Question Generation And Grading',
+    isi: 'Questions written from the source material, not from general knowledge, each with an answer key and explanation. Answers are then graded automatically, including essays.',
+    poin: ['Seven question types', 'Difficulty levels mapped to Bloom taxonomy', 'Essay grading with a rubric'],
+  },
+  {
+    grup: 'Content Generation',
+    nama: 'Adaptive Learning And Insights',
+    isi: 'Learning that adjusts to the learner. A daily study path is built per learner type, and results are turned into insights for both the trainer and the learner.',
+    poin: ['Study paths for fast and slow learners', 'Guides adapted for eight special needs profiles', 'Class and personal insights from quizzes and sessions'],
+  },
+  {
+    grup: 'Speech And Vision',
+    nama: 'Speech To Text',
+    isi: 'Turns speech into text while the person is still talking. In meetings it also recognises who is speaking and writes the minutes afterwards.',
+    poin: ['Live text that settles into a final transcript', 'Speaker recognition with voice prints', 'Automatic meeting minutes and keywords'],
+  },
+  {
+    grup: 'Speech And Vision',
+    nama: 'Text To Speech',
+    isi: 'Turns text into natural speech in a chosen voice. A new voice can be cloned from a single sample recording.',
+    poin: ['Voice cloning from one sample', 'Audio streamed while it is generated', 'Language choice per request'],
+  },
+  {
+    grup: 'Speech And Vision',
+    nama: 'Vision',
+    isi: 'Understands faces and images from a camera or a photo. Used to recognise people, measure attention during a session, and answer questions about a picture.',
+    poin: ['Face registration and recognition', 'Focus and emotion scoring from camera', 'Questions about an image in chat'],
+  },
+  {
+    grup: 'Frontend And Product Experience',
+    nama: 'AI Chat Workspace',
+    isi: 'A full chat workspace for an AI assistant, where answers arrive word by word and can be stopped at any time. Charts, tables, diagrams, and formulas appear as real visuals inside the answer.',
+    poin: ['Streaming answers with a stop button', 'Slash commands, mentions, and a command palette', 'Response modes and prompt templates'],
+  },
+  {
+    grup: 'Frontend And Product Experience',
+    nama: 'Artefact Panel And Editors',
+    isi: 'Generated files open in a side panel instead of disappearing into the chat. People can preview, edit, keep versions, and export without leaving the conversation.',
+    poin: ['Preview with version history', 'Built in quiz and slide editors', 'Export, print, and save to a personal drive'],
+  },
+  {
+    grup: 'Frontend And Product Experience',
+    nama: 'Role Based Dashboards',
+    isi: 'One dashboard that changes with the person looking at it. Each role sees its own cards, priorities, and alerts, and can drill from a summary down to the detail.',
+    poin: ['Views per role with access control', 'Drill down panels and a metric explorer', 'Audit trail of who viewed what'],
+  },
+  {
+    grup: 'Frontend And Product Experience',
+    nama: 'Maps And Command Centre Screens',
+    isi: 'Data shown where it happens. A full screen map becomes the canvas, with live panels, a news ticker, and a briefing a leader can export as a report.',
+    poin: ['Interactive regional maps', 'Executive briefing with PDF export', 'Knowledge graph of how data connects'],
+  },
+  {
+    grup: 'Frontend And Product Experience',
+    nama: 'Learning Games And Activities',
+    isi: 'One topic turned into many ways to learn. Children pick the format that suits them, from a mind map to a crossword, and get instant feedback.',
+    poin: ['Fifteen learning modes', 'Spoken and drawn answers graded by AI', 'Printable worksheets for teachers'],
+  },
+  {
+    grup: 'Frontend And Product Experience',
+    nama: 'Admin Console And Sharing',
+    isi: 'The management side of an assistant: who can use it, how it is used, and how a conversation is shared with others.',
+    poin: ['User management and usage dashboard', 'Public chat and shareable conversation links', 'Answers with clickable citations'],
+  },
+  {
+    grup: 'Quality And Safety',
+    nama: 'Guardrails',
+    isi: 'Checks that keep the AI safe, accurate, and on topic. Questions are screened before the AI works on them, and answers are screened again before anyone sees them.',
+    poin: ['Blocks manipulation attempts', 'Each person sees only their own data', 'Answers stay in the language of the user'],
+  },
+  {
+    grup: 'Quality And Safety',
+    nama: 'Evaluation And Testing',
+    isi: 'Quality is measured, not assumed. A fixed set of real questions is replayed after every change to check the answer, the steps taken, and the tools used.',
+    poin: ['Test cases replayed on every change', 'Full journeys tested end to end', 'Every conversation traced for review'],
+  },
+]
+
 export const stack = [
   {
     grup: 'AI Systems',
@@ -55,7 +287,7 @@ export const stack = [
       'Upload and indexing services',
       'Redis Streams, MongoDB',
       'Kubernetes, on premise',
-      'Air gapped deployment',
+      'Autoscaling on queue backlog',
     ],
   },
   {
@@ -91,11 +323,11 @@ export const stack = [
   {
     grup: 'Product',
     items: [
-      'React, Next.js, Tailwind',
-      'Socket.IO and streaming UI',
-      'Design systems, Figma Make',
+      'Feature ideas and product scoping',
       'User journeys and process flows',
-      'Demo and PoC delivery',
+      'Mockups and design systems, Figma Make',
+      'UI and UX journey review',
+      'React, Next.js, streaming UI',
     ],
   },
 ]
@@ -155,6 +387,10 @@ export const principles = [
   {
     judul: 'End To End Ownership',
     isi: 'Within a single project I move between roles: interface design, frontend, AI services, worker architecture, and hardware integration research. Not out of a wish to hold everything, but because the seams between the parts are where system failures usually hide.',
+  },
+  {
+    judul: 'The Journey Decides The Architecture',
+    isi: 'I work from the product side, not only downstream of it: proposing features, drawing the process flow, building the first mockups, and reviewing the UI and UX journey down to how immersive the interface feels in use. The system is then shaped around that journey, not the other way round. In speech to speech the pause a user can feel is the product itself, so session handling and streaming were designed around it.',
   },
 ]
 
@@ -288,9 +524,20 @@ export const eras = [
     sub: 'Ajari Technologies and personal projects',
     items: [
       {
-        type: 'produk',
-        title: 'Air Gapped Defense Intelligence Assistant',
-        desc: 'A defense assistant running on premise with no internet connection whatsoever. It serves geolocation intelligence, generates diagrams and tables inline within the conversation, and streams comprehensive written analysis as it is produced.',
+        type: 'personal',
+        title: 'AI-Workspace, Document And Slide Editor With An Agent',
+        desc: 'A document editor and a slide editor that run in the browser on WebAssembly engines, with an AI agent that plans, researches, writes, and reviews from the files in a personal drive. Accounts, organisations, and roles are handled by one identity service, and files can be shared, discussed, and edited together live.',
+      },
+      {
+        type: 'personal',
+        title: 'Claude Code Course',
+        desc: 'A public reference course on Claude Code in English and Indonesian: thirteen chapters across four parts, from the agentic loop and permission modes to cost, prompt patterns, and plugin audits. The claims are tied to real usage data, and each chapter carries highlights, diagrams, and a reading time for people who skim.',
+      },
+      {
+        type: 'personal',
+        title: 'Rumbel, Tutoring Centre Management System',
+        ai: 'Claude Code',
+        desc: 'A white label management app and landing page for tutoring centres, sold to other owners. Three roles share one system: the admin runs students, groups, tuition, and payroll, tutors record attendance and progress, and parents follow along. Brand and theme change from a single config file, and the public demo reseeds itself every night.',
       },
       {
         type: 'produk',

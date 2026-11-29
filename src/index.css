@@ -2,51 +2,91 @@
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
-/* Token runtime. Diganti saat tema berubah, dibaca Tailwind lewat @theme inline. */
+/* Display face: General Sans Semibold (Fontshare, free). Satu bobot saja,
+   jadi heading memakai font-semibold, tidak pernah bold sintetis. */
+@font-face {
+  font-family: "General Sans";
+  src: url("./assets/fonts/GeneralSans-Semibold.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+/* Color system. Bahasa visualnya diturunkan dari usi-project: warna datang
+   sebagai kedalaman air, dari cyan dangkal ke biru laut lalu indigo.
+   Token runtime, diganti saat tema berubah, dibaca Tailwind lewat @theme inline.
+
+   1. Neutral   paper, card, ink, muted, faint, rule, rule-soft
+   2. Accent    ultra, ultra-soft, plus gradient (text-grad, btn-grad, glass edge)
+                Gradient dipakai hemat: satu frasa per judul, aksi utama, tepi kartu.
+   3. Signal    hl (stabilo amber), ok (status), cat-* (titik kategori karya) */
 :root {
-  --paper: #edeff3;
+  --paper: #f0f8fb;
   --card: #ffffff;
-  --ink: #0c0f17;
-  --muted: #525c71;
-  /* 4.73:1 di atas paper, 5.44:1 di atas card. Dipakai untuk teks 10px, jadi harus lolos AA. */
-  --faint: #5f6a80;
-  --rule: #d5dae4;
-  --rule-soft: #e4e8ee;
-  --ultra: #2130dc;
-  --ultra-soft: rgb(33 48 220 / 0.07);
-  --grid-a: rgb(33 48 220 / 0.1);
-  --grid-b: rgb(33 48 220 / 0.038);
-  --nav-bg: rgb(237 239 243 / 0.9);
-  /* Asap dijaga tetap satu keluarga biru supaya tidak jadi gradient dekoratif generik. */
-  --smoke-a: rgb(33 48 220 / 0.16);
-  --smoke-b: rgb(91 43 217 / 0.13);
-  --smoke-c: rgb(27 127 196 / 0.13);
-  /* Stabilo memakai amber, bukan ultramarine.
-     Amber gagal sebagai warna teks di latar terang, tapi unggul sebagai blok isian:
-     ink di atas pita ini terukur 11.24:1. */
-  --hl: rgb(255 180 84 / 0.92);
+  --card-2: #f7fcfe;
+  --ink: #082f49;
+  --muted: #4b6478;
+  /* 4.75:1 di atas paper. Dipakai untuk teks kecil, harus lolos AA. */
+  --faint: #557085;
+  --rule: #cfe6ef;
+  --rule-soft: #e3f2f8;
+  /* 5.4:1 di atas paper, 5.9:1 di atas card. */
+  --ultra: #0369a1;
+  --ultra-soft: rgb(3 105 161 / 0.09);
+  --nav-bg: #ffffff;
+  --hl: rgb(255 196 87 / 0.75);
+  --ok: #059669;
+  --dot: rgb(3 105 161 / 0.2);
+  --shadow-rgb: 3 105 161;
+
+  /* Semua stop text-grad minimal 4.5:1 di atas latar terang. */
+  --grad-text: linear-gradient(100deg, #0369a1 0%, #1d4ed8 55%, #4338ca 100%);
+  --edge: linear-gradient(135deg, rgb(8 145 178 / 0.45), rgb(29 78 216 / 0.14) 45%, rgb(67 56 202 / 0.4));
+  --ground:
+    radial-gradient(60% 45% at 0% 0%, rgb(103 232 249 / 0.16), transparent 70%),
+    radial-gradient(50% 40% at 100% 8%, rgb(129 140 248 / 0.12), transparent 70%),
+    linear-gradient(180deg, #eef7fb 0%, #f2f9fc 100%);
+
+  /* Titik kategori. Semua minimal 3:1 di atas card. */
+  --cat-produk: #0369a1;
+  --cat-service: #0e8f86;
+  --cat-poc: #c27a0a;
+  --cat-personal: #2f9e44;
+  --cat-riset: #c2417a;
+  --cat-lead: #64748b;
   color-scheme: light;
 }
 
 [data-theme="dark"] {
-  --paper: #080b12;
-  --card: #0f141f;
-  --ink: #e4e9f2;
-  --muted: #8894ab;
-  /* 4.97:1 di atas paper, 4.65:1 di atas card. */
-  --faint: #74809b;
-  --rule: #1e2735;
-  --rule-soft: #171f2b;
-  --ultra: #6e86ff;
-  --ultra-soft: rgb(110 134 255 / 0.1);
-  --grid-a: rgb(110 134 255 / 0.11);
-  --grid-b: rgb(110 134 255 / 0.045);
-  --nav-bg: rgb(8 11 18 / 0.88);
-  --smoke-a: rgb(110 134 255 / 0.2);
-  --smoke-b: rgb(139 107 255 / 0.17);
-  --smoke-c: rgb(63 169 255 / 0.15);
-  /* Di latar gelap amber cukup 38 persen. Ink di atasnya terukur 6.61:1. */
-  --hl: rgb(255 180 84 / 0.38);
+  --paper: #04202f;
+  --card: #0a2c40;
+  --card-2: #0c3147;
+  --ink: #e6f6fc;
+  --muted: #a3c2d1;
+  /* 5.7:1 di atas card. */
+  --faint: #86a7b8;
+  --rule: #164560;
+  --rule-soft: #0f3a52;
+  --ultra: #5cc8f5;
+  --ultra-soft: rgb(92 200 245 / 0.13);
+  --nav-bg: #0a2c40;
+  --hl: rgb(255 190 92 / 0.32);
+  --ok: #34d399;
+  --dot: rgb(165 243 252 / 0.16);
+  --shadow-rgb: 0 0 0;
+
+  --grad-text: linear-gradient(100deg, #a5f3fc 0%, #67e8f9 45%, #c7d2fe 100%);
+  --edge: linear-gradient(135deg, rgb(103 232 249 / 0.4), rgb(59 130 246 / 0.12) 45%, rgb(129 140 248 / 0.4));
+  --ground:
+    radial-gradient(60% 45% at 0% 0%, rgb(8 145 178 / 0.18), transparent 70%),
+    radial-gradient(50% 40% at 100% 8%, rgb(67 56 202 / 0.16), transparent 70%),
+    linear-gradient(180deg, #04202f 0%, #052536 100%);
+
+  --cat-produk: #5cc8f5;
+  --cat-service: #3fc9bd;
+  --cat-poc: #f0b354;
+  --cat-personal: #5fd07a;
+  --cat-riset: #f078ae;
+  --cat-lead: #9aa3b2;
   color-scheme: dark;
 }
 
@@ -60,10 +100,69 @@
   --color-rule-soft: var(--rule-soft);
   --color-ultra: var(--ultra);
   --color-ultra-soft: var(--ultra-soft);
+  --color-ok: var(--ok);
+  /* Laut dalam. Latar panel gelap dan veil foto, sama di kedua tema. */
+  --color-dalam: #082f49;
 
-  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --font-body: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-display: "General Sans", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Skala elevasi: dua tingkat saja, bayangannya bernuansa biru. */
+@utility shadow-soft {
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.06) inset,
+    0 12px 32px -14px rgb(var(--shadow-rgb) / 0.28);
+}
+@utility shadow-lift {
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.06) inset,
+    0 22px 44px -18px rgb(var(--shadow-rgb) / 0.45);
+}
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Label kecil di atas judul seksi. */
+@utility eyebrow {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.01em;
+}
+/* Gradient sebagai teks: satu frasa per judul, tidak lebih. */
+@utility text-grad {
+  background: var(--grad-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+/* Versi untuk di atas panel gelap dan foto. */
+@utility text-grad-light {
+  background: linear-gradient(100deg, #a5f3fc 0%, #67e8f9 45%, #c7d2fe 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+/* Aksi utama. Teks putih aman di setiap stop. */
+@utility btn-grad {
+  color: #fff;
+  background-image: linear-gradient(120deg, #0891b2 0%, #0369a1 45%, #4338ca 100%);
+  box-shadow: 0 10px 24px -10px rgb(29 78 216 / 0.7);
+}
+@utility bg-water {
+  background-image: linear-gradient(140deg, #0e7490 0%, #0369a1 55%, #1e3a8a 100%);
+}
+/* Garis rambut bergradient di atas blok fitur. */
+@utility rule-grad {
+  border-image: linear-gradient(90deg, #06b6d4, #1d4ed8 60%, #4338ca) 1;
+}
+@utility rule-grad-soft {
+  border-image: linear-gradient(90deg, transparent, rgb(3 105 161 / 0.45), rgb(67 56 202 / 0.35), transparent) 1;
 }
 
 @layer base {
@@ -75,7 +174,7 @@
     scrollbar-color: var(--rule) var(--paper);
   }
   [id] {
-    scroll-margin-top: 84px;
+    scroll-margin-top: 96px;
   }
   @media (prefers-reduced-motion: reduce) {
     html {
@@ -96,15 +195,17 @@
     color: var(--paper);
   }
   :focus-visible {
-    outline: 2px solid var(--ultra);
+    outline: 2px solid #0891b2;
     outline-offset: 3px;
   }
   h1,
   h2,
-  h3 {
+  h3,
+  h4 {
     font-family: var(--font-display);
-    line-height: 1.08;
-    letter-spacing: -0.028em;
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
     text-wrap: balance;
     margin: 0;
   }
@@ -114,68 +215,114 @@
 }
 
 @layer components {
-  /* Graticule: tekstur alat ukur, bukan gradient dekoratif. */
-  .graticule {
-    background-image:
-      linear-gradient(to right, var(--grid-a) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--grid-a) 1px, transparent 1px),
-      linear-gradient(to right, var(--grid-b) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--grid-b) 1px, transparent 1px);
-    background-size: 228px 228px, 228px 228px, 38px 38px, 38px 38px;
+  /* Latar halaman: mesh laut pucat di lapis tetap yang dicat sekali, dengan
+     pola titik tipis yang memudar ke bawah. Tanpa gerak dan tanpa filter. */
+  .bg-app {
+    position: relative;
+    isolation: isolate;
   }
-  .graticule-fine {
-    background-image:
-      linear-gradient(to right, var(--grid-b) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--grid-b) 1px, transparent 1px);
-    background-size: 30px 30px;
+  .bg-app::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -3;
+    pointer-events: none;
+    background: var(--ground);
+  }
+  .bg-app::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(circle, var(--dot) 1px, transparent 1.5px) 0 0 / 24px 24px;
+    mask: linear-gradient(180deg, #000, transparent 70%);
   }
 
-  /* Registration marks: tanda sudut gambar teknik. Signature struktural. */
-  .marks {
-    position: relative;
+  /* Kartu: kaca putih dengan tepi rambut bergradient dan bayangan biru. */
+  .glass {
+    border: 1px solid transparent;
+    background:
+      linear-gradient(170deg, var(--card), var(--card-2)) padding-box,
+      var(--edge) border-box;
+    box-shadow:
+      0 1px 0 rgb(255 255 255 / 0.06) inset,
+      0 12px 32px -14px rgb(var(--shadow-rgb) / 0.28);
   }
-  .marks::before,
-  .marks::after {
+
+  /* Panel laut dalam: gradient gelap dengan pola titik yang memudar dari satu sudut. */
+  .ocean-mesh {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: linear-gradient(150deg, #0c4a6e 0%, #0369a1 38%, #1d4ed8 72%, #3730a3 100%);
+  }
+  .ocean-mesh::after {
     content: "";
     position: absolute;
-    width: 10px;
-    height: 10px;
-    border: 1px solid var(--ultra);
+    inset: 0;
+    z-index: -1;
     pointer-events: none;
-  }
-  .marks::before {
-    top: -1px;
-    left: -1px;
-    border-right: 0;
-    border-bottom: 0;
-  }
-  .marks::after {
-    bottom: -1px;
-    right: -1px;
-    border-left: 0;
-    border-top: 0;
+    background: radial-gradient(circle, rgb(255 255 255 / 0.3) 1px, transparent 1.5px) 0 0 / 22px 22px;
+    mask: radial-gradient(120% 90% at 100% 0%, #000 0%, transparent 70%);
   }
 
-  /* Stabilo.
-     Pita setinggi 0.55em saja, ditaruh di paruh bawah teks dan melewati baseline,
-     persis sapuan spidol yang tidak pernah menutupi seluruh huruf.
-     Tinggi dalam em, bukan persen, supaya pita tetap menempel pada huruf
-     berapa pun line-height barisnya.
-     Tepi lurus tanpa radius, dan box-decoration-break menjaga sapuan
-     tetap utuh ketika teks berpindah baris. */
+  /* Veil foto: air gelap di tempat teks berada, jernih di tempat gambarnya. */
+  .hero-veil {
+    background: linear-gradient(180deg, rgb(2 11 20 / 0.6) 0%, rgb(2 11 20 / 0.7) 45%, rgb(2 11 20 / 0.96) 100%);
+  }
+  .cta-veil {
+    background: linear-gradient(180deg, rgb(8 47 73 / 0.88) 0%, rgb(8 47 73 / 0.6) 55%, rgb(8 47 73 / 0.35) 100%);
+  }
+  @media (min-width: 768px) {
+    /* Vignette, gelap di kiri untuk teks, pudar ke hitam di bawah untuk baris
+       angka, dan sedikit gelap di atas supaya navbar tetap terbaca. */
+    .hero-veil {
+      background:
+        radial-gradient(120% 95% at 68% 42%, transparent 42%, rgb(2 11 20 / 0.7) 100%),
+        linear-gradient(90deg, rgb(2 11 20 / 0.94) 0%, rgb(2 11 20 / 0.8) 34%, rgb(2 11 20 / 0.35) 56%, transparent 74%),
+        linear-gradient(0deg, rgb(2 11 20 / 0.95) 0%, transparent 42%),
+        linear-gradient(180deg, rgb(2 11 20 / 0.55) 0%, transparent 18%);
+    }
+    .cta-veil {
+      background: linear-gradient(90deg, rgb(8 47 73 / 0.92) 0%, rgb(8 47 73 / 0.6) 45%, transparent 75%);
+    }
+  }
+
+  /* Butiran film di atas gambar hero. Satu SVG noise statis, dicat sekali. */
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -5;
+    pointer-events: none;
+    opacity: 0.16;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Tipe raksasa bergaris luar: terbaca sebagai tekstur, bukan sebagai teks. */
+  .text-outline {
+    color: transparent;
+    -webkit-text-stroke: 1.5px color-mix(in srgb, var(--ultra) 40%, transparent);
+  }
+  .marquee-mask {
+    mask: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  }
+
+  /* Stabilo. Pita setinggi 0.55em di paruh bawah teks, tinggi dalam em supaya
+     tetap menempel pada huruf berapa pun line-height barisnya. */
   .stabilo {
     background-image: linear-gradient(var(--hl), var(--hl));
     background-repeat: no-repeat;
     background-size: 100% 0.55em;
     background-position: 0 88%;
-    border-radius: 0;
+    border-radius: 0.25em;
     box-decoration-break: clone;
     -webkit-box-decoration-break: clone;
     padding: 0 0.14em;
     color: inherit;
   }
-
-  /* Sapuan ditarik dari kiri ke kanan saat masuk viewport, seperti gerakan tangan. */
   .stabilo-sweep {
     background-size: 0% 0.55em;
     transition: background-size 560ms cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -190,17 +337,14 @@
     }
   }
 
-  /* Reveal saat masuk viewport.
-     Dipakai untuk 69 baris katalog. Versi sebelumnya membungkus tiap baris
-     dengan komponen Motion, jadi ada 69 observer dan 69 sistem motion value
-     yang hidup bersamaan hanya untuk satu fade. Di sini transisinya murni CSS
-     dan seluruh baris dipantau satu IntersectionObserver bersama. */
+  /* Reveal saat masuk viewport. Transisi murni CSS, seluruh elemen dipantau
+     satu IntersectionObserver bersama (lihat hooks/useReveal.js). */
   .reveal {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(24px);
     transition:
-      opacity 0.4s cubic-bezier(0.2, 0.7, 0.2, 1),
-      transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+      opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .reveal.is-in {
     opacity: 1;
@@ -214,74 +358,37 @@
     }
   }
 
-  /* SVG readout */
-  .sig {
-    fill: none;
-    stroke: var(--ultra);
-    stroke-width: 1.7;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
+  /* SVG decision tree */
   .edge {
     fill: none;
-    stroke: var(--muted);
+    stroke: var(--faint);
     stroke-width: 1.2;
   }
   .node {
-    fill: var(--card);
-    stroke: var(--muted);
+    fill: var(--paper);
+    stroke: var(--rule);
     stroke-width: 1.2;
   }
   .node-hot {
-    fill: var(--card);
+    fill: var(--ultra-soft);
     stroke: var(--ultra);
-    stroke-width: 1.7;
-  }
-  .ax {
-    stroke: var(--rule);
-    stroke-width: 1;
-    stroke-dasharray: 2 5;
+    stroke-width: 1.4;
   }
   .lb {
     font-family: var(--font-mono);
     font-size: 10px;
-    fill: var(--faint);
+    fill: var(--muted);
   }
   .lb-hot {
     font-family: var(--font-mono);
     font-size: 10px;
+    font-weight: 500;
     fill: var(--ultra);
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* Blob tombol asisten. Radius empat sudut bergeser pelan supaya bentuknya
-     terbaca organik, bukan lingkaran sempurna yang statis. */
-  /* Bentuk dan skala dijalankan dalam satu animasi.
-     Kalau skala dipisah ke transform hover, keduanya akan saling menimpa
-     karena sama sama menulis properti transform. */
-  .blob-morph {
-    animation: blobMorph 14s ease-in-out infinite;
-  }
-  @keyframes blobMorph {
-    0%,
-    100% {
-      border-radius: 46% 54% 52% 48% / 50% 44% 56% 50%;
-      transform: scale(1);
-    }
-    33% {
-      border-radius: 56% 44% 46% 54% / 44% 56% 44% 56%;
-      transform: scale(1.075);
-    }
-    66% {
-      border-radius: 44% 56% 58% 42% / 56% 48% 52% 44%;
-      transform: scale(0.955);
-    }
-  }
-
-  /* Cincin yang mengembang lalu memudar di belakang tombol.
-     Periodenya 5.2 detik, bukan kelipatan dari 14 detik milik blob,
-     jadi keduanya terus keluar masuk fase dan tidak pernah serempak. */
+  /* Cincin yang mengembang lalu memudar di belakang tombol asisten. */
   .blob-aura {
     animation: blobAura 5.2s ease-out infinite;
   }
@@ -299,14 +406,26 @@
     }
   }
 
-  .draw {
-    stroke-dasharray: 1200;
-    stroke-dashoffset: 1200;
-    animation: draw 1.9s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+  /* Gambar hero mendekat pelan sekali saat halaman dibuka. transform saja. */
+  .kenburns {
+    animation: kenburns 16s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
-  @keyframes draw {
+  @keyframes kenburns {
+    from {
+      transform: scale(1.12);
+    }
+  }
+
+  /* Pita nama kemampuan bergeser ke samping, berhenti saat disentuh kursor. */
+  .marquee {
+    animation: marquee 38s linear infinite;
+  }
+  .marquee-mask:hover .marquee {
+    animation-play-state: paused;
+  }
+  @keyframes marquee {
     to {
-      stroke-dashoffset: 0;
+      transform: translateX(-50%);
     }
   }
 }
