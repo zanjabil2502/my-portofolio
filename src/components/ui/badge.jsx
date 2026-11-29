@@ -1,30 +1,36 @@
 import * as React from 'react'
-import { cva } from 'class-variance-authority'
 import { cn } from '@/lib/utils'
 
-const badgeVariants = cva(
-  'inline-flex items-center whitespace-nowrap border px-2 py-[3px] font-mono text-xs uppercase tracking-[0.14em]',
-  {
-    variants: {
-      tone: {
-        neutral: 'border-rule bg-card text-muted',
-        accent: 'border-ultra bg-card text-ultra',
-        filled: 'border-ultra bg-ultra text-paper',
-      },
-    },
-    defaultVariants: { tone: 'neutral' },
-  },
-)
-
-/** Project pribadi sengaja jadi satu satunya badge terisi, supaya langsung terbaca di daftar panjang. */
-const toneByType = {
-  personal: 'filled',
-  produk: 'accent',
+const tones = {
+  neutral: 'border-rule bg-card text-muted',
+  accent: 'border-transparent bg-ultra-soft text-ultra',
 }
 
-function Badge({ className, tone, type, ...props }) {
-  const resolved = tone || toneByType[type] || 'neutral'
-  return <span className={cn(badgeVariants({ tone: resolved }), className)} {...props} />
+/**
+ * Badge netral. Kategori karya ditandai titik berwarna dari token --cat-*,
+ * bukan latar berwarna: enam warna latar sekaligus membuat daftar panjang
+ * terlihat ramai. Labelnya selalu tampil, jadi warna hanya penguat.
+ */
+function Badge({ className, tone = 'neutral', type, children, ...props }) {
+  return (
+    <span
+      className={cn(
+        'inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-1 text-xs font-medium',
+        tones[tone],
+        className,
+      )}
+      {...props}
+    >
+      {type && (
+        <span
+          aria-hidden="true"
+          className="h-1.5 w-1.5 shrink-0 rounded-full"
+          style={{ background: `var(--cat-${type})` }}
+        />
+      )}
+      {children}
+    </span>
+  )
 }
 
-export { Badge, badgeVariants }
+export { Badge }

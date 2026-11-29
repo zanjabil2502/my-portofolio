@@ -177,10 +177,7 @@ export default function Assistant() {
         aria-expanded={open}
         aria-controls="assistant-panel"
         aria-label={open ? 'Close assistant' : 'Open portfolio assistant'}
-        className={cn(
-          'fixed bottom-5 right-5 z-50 flex h-14 w-14 cursor-pointer items-center justify-center bg-ultra text-paper shadow-lg transition-[filter,box-shadow] duration-300 hover:shadow-xl hover:brightness-110 md:bottom-7 md:right-7',
-          reduced ? 'rounded-full' : 'blob-morph',
-        )}
+        className="fixed bottom-5 right-5 z-50 flex h-14 w-14 cursor-pointer items-center justify-center rounded-full bg-ultra text-paper shadow-lift transition duration-200 hover:brightness-110 active:scale-95 md:bottom-7 md:right-7"
       >
         {/* Cincin denyut di belakang tombol. Berhenti saat panel terbuka,
             karena undangan tidak perlu diulang setelah diterima. */}
@@ -203,14 +200,12 @@ export default function Assistant() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={reduced ? { opacity: 0 } : { opacity: 0, y: 12, scale: 0.98 }}
             transition={{ duration: 0.24, ease: [0.2, 0.7, 0.2, 1] }}
-            className="marks fixed bottom-24 right-5 z-50 flex max-h-[min(70vh,560px)] w-[min(calc(100vw-2.5rem),380px)] flex-col border border-rule bg-card md:bottom-28 md:right-7"
+            className="fixed bottom-24 right-5 z-50 flex max-h-[min(70vh,560px)] w-[min(calc(100vw-2.5rem),380px)] flex-col overflow-hidden rounded-3xl border border-rule bg-card shadow-lift md:bottom-28 md:right-7"
           >
-            <header className="flex items-start justify-between gap-3 border-b border-rule px-4 py-3">
+            <header className="flex items-start justify-between gap-3 border-b border-rule px-5 py-4">
               <div>
-                <p className="font-mono text-xs uppercase tracking-[0.16em] text-ultra">
-                  Portfolio assistant
-                </p>
-                <p className="mt-1 font-mono text-xs text-faint">
+                <p className="m-0 text-sm font-semibold text-ink">Portfolio assistant</p>
+                <p className="mb-0 mt-0.5 text-xs text-faint">
                   The work, the method, and how to get in touch
                 </p>
               </div>
@@ -218,7 +213,7 @@ export default function Assistant() {
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="Close assistant"
-                className="cursor-pointer p-1 text-muted transition-colors hover:text-ultra"
+                className="-mr-1.5 -mt-1 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-muted transition-colors duration-200 hover:bg-ultra-soft hover:text-ultra"
               >
                 <X size={16} />
               </button>
@@ -231,17 +226,17 @@ export default function Assistant() {
               {log.map((m) => (
                 <div key={m.id}>
                   {m.phase === 'thinking' ? (
-                    <div className="flex w-fit items-center gap-2.5 border border-rule bg-paper px-3 py-2.5">
+                    <div className="flex w-fit items-center gap-2.5 rounded-2xl rounded-bl-md bg-paper px-3.5 py-3">
                       <Dots />
-                      <span className="font-mono text-xs text-faint">composing a reply</span>
+                      <span className="text-xs text-faint">composing a reply</span>
                     </div>
                   ) : (
                     <div
                       className={cn(
-                        'max-w-[92%] border px-3 py-2 text-sm leading-relaxed',
+                        'w-fit max-w-[92%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed',
                         m.from === 'bot'
-                          ? 'border-rule bg-paper text-ink'
-                          : 'ml-auto border-ultra bg-ultra text-paper',
+                          ? 'rounded-bl-md bg-paper text-ink'
+                          : 'ml-auto rounded-br-md bg-ultra text-paper',
                       )}
                     >
                       {m.shown}
@@ -261,7 +256,7 @@ export default function Assistant() {
                     <button
                       type="button"
                       onClick={() => goTo(m.section.id, { closeFirst: window.innerWidth < 768 })}
-                      className="mt-2.5 flex cursor-pointer items-center gap-1.5 border border-ultra/40 px-2.5 py-1.5 font-mono text-xs text-ultra transition-colors hover:border-ultra hover:bg-ultra-soft"
+                      className="mt-2.5 flex cursor-pointer items-center gap-1.5 rounded-full bg-ultra-soft px-3 py-1.5 text-xs font-semibold text-ultra transition duration-200 hover:brightness-95"
                     >
                       <ArrowDownRight size={13} />
                       Go to {m.section.label}
@@ -285,7 +280,7 @@ export default function Assistant() {
                             <button
                               type="button"
                               onClick={() => ask(id)}
-                              className="cursor-pointer border border-rule px-2.5 py-1.5 text-left font-mono text-xs text-muted transition-colors hover:border-ultra hover:text-ultra"
+                              className="cursor-pointer rounded-full border border-rule px-3 py-1.5 text-left text-xs font-medium text-muted transition-colors duration-200 hover:border-ultra hover:text-ultra"
                             >
                               {it.chip}
                             </button>
@@ -310,13 +305,13 @@ export default function Assistant() {
                 onChange={(e) => setDraft(e.target.value)}
                 placeholder="Ask anything, the stack for instance"
                 autoComplete="off"
-                className="min-h-11 w-full border border-rule bg-paper px-3 text-sm text-ink outline-none placeholder:text-faint focus:border-ultra"
+                className="min-h-11 w-full rounded-full border border-rule bg-paper px-4 text-sm text-ink outline-none transition-colors duration-200 placeholder:text-faint focus:border-ultra"
               />
               <button
                 type="submit"
                 aria-label="Send question"
                 disabled={!draft.trim()}
-                className="flex min-h-11 cursor-pointer items-center justify-center border border-ultra bg-ultra px-3 text-paper transition-opacity disabled:cursor-not-allowed disabled:opacity-40"
+                className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-ultra text-paper transition-opacity duration-200 disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <CornerDownLeft size={16} />
               </button>

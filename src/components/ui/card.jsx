@@ -1,33 +1,32 @@
 import * as React from 'react'
 import { cn } from '@/lib/utils'
 
-/** Card memakai registration marks sebagai default, itu signature struktural halaman ini. */
-const Card = React.forwardRef(function Card({ className, marks = true, ...props }, ref) {
+const Card = React.forwardRef(function Card({ className, ...props }, ref) {
   return (
     <div
       ref={ref}
-      className={cn('border border-rule bg-card', marks && 'marks', className)}
+      className={cn('glass rounded-[22px]', className)}
       {...props}
     />
   )
 })
 
-const CardHeader = React.forwardRef(function CardHeader({ className, ...props }, ref) {
-  return <div ref={ref} className={cn('px-5 pt-5', className)} {...props} />
-})
-
-const CardTitle = React.forwardRef(function CardTitle({ className, ...props }, ref) {
+/**
+ * Chip ikon. Satu perlakuan untuk seluruh halaman: warna aksen, garis 1.75,
+ * ukuran 18. Ikon dibedakan oleh bentuknya, bukan oleh warna chipnya.
+ */
+function IconChip({ icon: Icon, className }) {
   return (
-    <h3
-      ref={ref}
-      className={cn('font-mono text-sm uppercase tracking-[0.12em] text-ultra', className)}
-      {...props}
-    />
+    <span
+      aria-hidden="true"
+      className={cn(
+        'flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-ultra-soft text-ultra',
+        className,
+      )}
+    >
+      <Icon size={18} strokeWidth={1.75} />
+    </span>
   )
-})
+}
 
-const CardContent = React.forwardRef(function CardContent({ className, ...props }, ref) {
-  return <div ref={ref} className={cn('p-5', className)} {...props} />
-})
-
-export { Card, CardHeader, CardTitle, CardContent }
+export { Card, IconChip }
